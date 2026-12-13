@@ -691,6 +691,14 @@ html,body{touch-action:manipulation}
   .sufi .hlan:nth-child(3){display:block;right:44px!important;--ch:58px!important;--w:30px!important}
   .sufi .hlan:nth-child(4){display:none}
 }
+
+/* countdown page: focused, no jump links */
+.count{justify-content:center}
+.count .wrap{display:flex;flex-direction:column;align-items:center}
+.count h2{margin-top:10px}
+.count .scratch{width:min(84vw,340px);margin-top:28px}
+.count .cal{margin-top:28px}
+.count .cal .cap{font-size:.52rem}
 </style></head>
 <body class="locked" data-tone="light">
 
@@ -765,12 +773,6 @@ html,body{touch-action:manipulation}
       <div class="sc-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.4-3.2L4.2 14a1.4 1.4 0 0 1 2.2-1.7L9 15" fill="#fff8e6" stroke="#5a3b12" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
     </div>
     <p class="cap" id="scratchHint" data-r style="--d:4">✦ BRUSH AWAY THE PETALS ✦</p>
-    <p class="cap tap" data-r style="--d:5">TAP AN EVENT TO EXPLORE</p>
-    <div class="trio" data-r style="--d:5">
-      <button data-go="#s-sufi" class="ev ev1"><svg viewBox="0 0 24 24"><path d="M8 5h8l-1 2H9zM9 7h6l1.5 8a4.5 4.5 0 0 1-9 0z" fill="currentColor" opacity=".9"/><path d="M12 2v3M12 20v2" stroke="currentColor"/></svg><b>09</b><em>FEB · TUE</em><span>Sufi Night</span><small class="togo" data-date="2027-02-09"></small><i>VIEW ›</i></button>
-      <button data-go="#s-jaggo" class="ev ev2"><svg viewBox="0 0 24 24"><ellipse cx="5" cy="12" rx="2.4" ry="6" fill="currentColor"/><rect x="5" y="6" width="14" height="12" fill="currentColor" opacity=".55"/><ellipse cx="19" cy="12" rx="2.4" ry="6" fill="currentColor"/><path d="M5 6l14 12M5 18L19 6" stroke="currentColor" stroke-width=".8"/></svg><b>11</b><em>FEB · THU</em><span>Jaggo</span><small class="togo" data-date="2027-02-11"></small><i>VIEW ›</i></button>
-      <button data-go="#s-wed" class="ev ev3"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 6l1-2 1 2-1 1.4z" fill="currentColor"/></svg><b>13</b><em>FEB · SAT</em><span>Wedding</span><small class="togo" data-date="2027-02-13"></small><i>VIEW ›</i></button>
-    </div>
     <div class="cal" data-r style="--d:6"><span class="cap">SAVE ALL THREE DATES</span>
       <div class="cal-b"><a id="calG" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6"/></svg>Google Calendar</a>
       <a id="calI" role="button" tabindex="0"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Apple / Outlook</a></div><div id="calGl"></div></div>
@@ -951,7 +953,7 @@ window.Music=(function(){
     master=ac.createGain(); master.gain.value=0; master.connect(comp); comp.connect(ac.destination); AN=ac.createAnalyser(); AN.fftSize=512; AN.smoothingTimeConstant=.55; comp.connect(AN); FD=new Uint8Array(AN.frequencyBinCount);
     rev=ac.createConvolver(); rev.buffer=impulse(3.2,3.2); const rg=ac.createGain(); rg.gain.value=.55; rev.connect(rg); rg.connect(master);
     fxBus=ac.createGain(); fxBus.gain.value=.9; fxBus.connect(comp); const fs=ac.createGain(); fs.gain.value=.25; fxBus.connect(fs); fs.connect(rev);
-    ['royal','sufi','jaggo','wedding'].forEach(k=>{ const g=ac.createGain(); g.gain.value=0; const dry=ac.createGain(); dry.gain.value=1; const send=ac.createGain(); send.gain.value=k==='jaggo'?.12:k==='sufi'?.32:.45; g.connect(dry); dry.connect(master); g.connect(send); send.connect(rev); buses[k]=g; sends[k]=send; });
+    ['gate','royal','sufi','jaggo','wedding'].forEach(k=>{ const g=ac.createGain(); g.gain.value=0; const dry=ac.createGain(); dry.gain.value=1; const send=ac.createGain(); send.gain.value=k==='jaggo'?.12:k==='sufi'?.32:.45; g.connect(dry); dry.connect(master); g.connect(send); send.connect(rev); buses[k]=g; sends[k]=send; });
     Object.keys(FILES).forEach(decode); decodeHit();
   }
   const env=(g,t,a,peak,dur)=>{ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+dur); };
@@ -1046,7 +1048,7 @@ window.Music=(function(){
       if(b>=4 && cyc===0 && len>=4) pluck(m+12,t+d16*2,.12,out,{dur:1.2,bright:.5,decay:.994,body:1400,pan:.35}); }); }
     if(i===8 && b>=1) pluck(KIR.chords[b%4][0],t,.18,out,{dur:2.4,bright:.3,decay:.997,body:300,pan:-.25});
     if(b>=2){ const s=KIR.tabla[i]; if(s){ const [k,v]=s, vv=v*.22; if(k==='dha'||k==='dhi'){ ge(t,vv*1.4,out); na(t,vv,out); } else if(k==='ge') ge(t,vv*1.3,out); else if(k==='na') na(t,vv,out); else if(k==='tin') tin(t,vv,out); else if(k==='ka') ka(t,vv*.8,out); } } }
-  const THEMES={royal:{bpm:ROYAL.bpm,step:(b,i,t,d)=>ballad(ROYAL,b,i,t,d)},wedding:{bpm:KIR.bpm,step:kirtan},sufi:{bpm:SUFI.bpm,step:sufi},jaggo:{bpm:JAG.bpm,step:jaggo}};
+  const THEMES={gate:{bpm:ROYAL.bpm,step:(b,i,t,d)=>ballad(ROYAL,b,i,t,d)},royal:{bpm:ROYAL.bpm,step:(b,i,t,d)=>ballad(ROYAL,b,i,t,d)},wedding:{bpm:KIR.bpm,step:kirtan},sufi:{bpm:SUFI.bpm,step:sufi},jaggo:{bpm:JAG.bpm,step:jaggo}};
 
   function decode(k){ const f=FILES[k]; if(!f||f.buf||f.busy||!f.data||!ac) return; f.busy=true; ac.decodeAudioData(f.data.slice(0),b=>{ f.buf=b; f.busy=false; if(sends[k]) sends[k].gain.value=.04; if(cur===k){ fileNext=ac.currentTime+.05; } },()=>{ f.busy=false; f.failed=true; }); }
   const EL={}; let elCur=null; const DS={buf:null,data:null,el:null,live:[]};
@@ -1855,7 +1857,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body=document.body;
 const P=Petals2D($('#petals')); P.rate(0);
-Music.useTrack('royal','intro-laung-2.mp3'); Music.useTrack('sufi','sufi-alfaaz.mp3',1); Music.useAlt('sufi','sufi-2.mp3',1); Music.useTrack('jaggo','jaggo-night.mp3',1); Music.useTrack('wedding','wedding-laavan.mp3',1); Music.useHit('dhol-tap.mp3');
+Music.useTrack('gate','gate-start.mp3'); Music.useTrack('royal','intro-song.mp3'); Music.useTrack('sufi','sufi-alfaaz.mp3',1); Music.useAlt('sufi','sufi-2.mp3',1); Music.useTrack('jaggo','jaggo-night.mp3',1); Music.useTrack('wedding','wedding-laavan.mp3',1); Music.useHit('dhol-tap.mp3');
 const pages=$$('.pg');
 
 /* ---------- music button ---------- */
@@ -1880,12 +1882,12 @@ function track(ev,once){ return; /* only the opening visit is recorded (see belo
   document.head.appendChild(sc); })();
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-track]'); if(t) track(t.dataset.track,t.dataset.trackOnce!=='0'); },true);
 let env=null; const gate=$('#gate');
-function enterSite(){ track('2-entered-invite',true); setTimeout(()=>Music.warm(),2500); gate.classList.add('fade'); body.classList.remove('locked'); setTimeout(()=>{ gate.remove(); env&&env.dispose(); },1300);
+function enterSite(){ track('2-entered-invite',true); if(Music.playing) Music.setTheme('royal'); setTimeout(()=>Music.warm(),2500); gate.classList.add('fade'); body.classList.remove('locked'); setTimeout(()=>{ gate.remove(); env&&env.dispose(); },1300);
   P.palette('ruby'); P.rate(.55); P.rain(18); revealIn(pages[0]); onScroll(); }
 (async()=>{
-  if(typeof THREE!=='undefined'){ try{ env=await Envelope({ onOpen(){ track('1-opened-envelope',true); gate.classList.add('opening'); Music.start('royal'); syncBtn(); }, onDone(){ if(window.__hold) return; gate.classList.add('read'); let gone=false; const go=()=>{ if(gone) return; gone=true; enterSite(); }; const gn=$('#gateNext'); gn&&gn.addEventListener('click',go); setTimeout(go,7000); } }); }catch(e){ console.warn(e); env=null; } }
+  if(typeof THREE!=='undefined'){ try{ env=await Envelope({ onOpen(){ track('1-opened-envelope',true); gate.classList.add('opening'); Music.start('gate'); syncBtn(); }, onDone(){ if(window.__hold) return; gate.classList.add('read'); let gone=false; const go=()=>{ if(gone) return; gone=true; enterSite(); }; const gn=$('#gateNext'); gn&&gn.addEventListener('click',go); setTimeout(go,7000); } }); }catch(e){ console.warn(e); env=null; } }
   gate.classList.add('ready');
-  if(!env){ gate.classList.add('nogl'); $('#gateOpen').addEventListener('click',()=>{ Music.start('royal'); syncBtn(); enterSite(); }); }
+  if(!env){ gate.classList.add('nogl'); $('#gateOpen').addEventListener('click',()=>{ Music.start('gate'); syncBtn(); enterSite(); }); }
 })();
 
 /* ---------- timeline rail: milestones + a rose that travels between them ---------- */
@@ -1949,7 +1951,7 @@ function countUp(){ const el=$('#cdD'); if(!el) return; const D=Math.floor(Math.
   (function f(now){ const k=Math.min(1,(now-t0)/1400), e=1-Math.pow(1-k,3); el.textContent=Math.round(D*e); if(k<1) requestAnimationFrame(f); else window.__cu=0; })(t0); }
 (function petalReveal(){ const cv=$('#foil'), box=cv.parentElement, x=cv.getContext('2d'), hand=$('.sc-hand'), hint=$('#scratchHint'), PADX=60, PADY=80;
   const red=P.sprites('blush'), gold=P.sprites('shower').filter((_,i)=>i>=2&&i<=4);
-  const srcs=[[red[0],.48],[red[1],.34],[red[2],.14],[red[3],.015]].concat(gold.map(g=>[g,.025/gold.length]));
+  const srcs=[[red[0],.56],[red[1],.14],[red[2],.26],[red[3],.015]].concat(gold.map(g=>[g,.025/gold.length]));
   let W=0,H=0,D=1,done=false,down=false,lastP=null,lastSnd=0,lastVib=0,touched=false,vis=false,dirty=true,restDirty=true,ps=[],N0=1,R=40,PS=26,baked=[],hinted=0;
   const rest=document.createElement('canvas'), rx=rest.getContext('2d');
   // bake each petal sprite once at its on-screen size with a soft drop shadow (no per-frame shadowBlur)
