@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Jaswinder &amp; Simran · Wedding Invitation</title>
 <meta name="description" content="With the blessings of Waheguru Ji, the Chahal family invites you to celebrate the wedding of Jaswinder Singh &amp; Simran Kaur · 9–13 February 2027">
 <meta property="og:type" content="website"><meta property="og:title" content="Jaswinder &amp; Simran · You are Invited">
@@ -641,7 +641,7 @@ body.flash .jaggo{box-shadow:inset 0 0 70px 6px rgba(255,210,140,.22)}
 
 /* ===== Sufi Night: washed-black night, pastel accents ===== */
 .sufi{background:#1e1d24;color:#efe9f2}
-.sufi::after{background:linear-gradient(180deg,rgba(24,23,30,.62) 0%,rgba(24,23,30,.06) 38%,rgba(24,23,30,0) 60%,rgba(24,23,30,.55) 100%)}
+.sufi::after{background:linear-gradient(180deg,rgba(24,23,30,.18) 0%,rgba(24,23,30,0) 30%,rgba(24,23,30,0) 60%,rgba(24,23,30,.55) 100%)}
 .sufi .num{color:#cdbfdc;text-shadow:none}
 .sufi h2{background:linear-gradient(180deg,#fff3dc 5%,#ecd1a0 55%,#c49a5c);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 18px rgba(240,210,160,.22))}
 .sufi .pa{color:#dccfea}.sufi .q{color:#e6deee;text-shadow:none}
@@ -654,6 +654,43 @@ body.flash .jaggo{box-shadow:inset 0 0 70px 6px rgba(255,210,140,.22)}
 #sufiTap .ring{border-color:rgba(240,220,180,.7)}
 
 @media (max-width:699px){ .hlan:nth-child(3){display:none} }
+
+html,body{touch-action:manipulation}
+/* ===== Sufi Night refined: mihrab frame, crescent, quieter scene ===== */
+.sf-arch{position:absolute;left:14px;right:34px;top:calc(14px + var(--sa-t));bottom:calc(14px + var(--sa-b));pointer-events:none;z-index:1}
+.sf-arch svg{display:block;width:100%;height:auto;overflow:visible}
+.sf-arch path{fill:none;stroke:rgba(232,210,168,.55);stroke-width:.35;vector-effect:non-scaling-stroke}
+.sf-arch path{stroke-width:1px}.sf-arch path.in{stroke:rgba(232,210,168,.22)}.sf-arch path.fin{fill:rgba(232,210,168,.8);stroke:none}
+.sf-arch i{position:absolute;left:0;right:0;bottom:0;top:calc((100vw - 48px) * .6 - 2px);border:1px solid rgba(232,210,168,.55);border-top:0;border-radius:0 0 6px 6px}
+.sf-arch i::after{content:"";position:absolute;left:calc((100vw - 48px) * .04 - 1px);right:calc((100vw - 48px) * .04 - 1px);top:0;bottom:6px;border:1px solid rgba(232,210,168,.22);border-top:0;border-radius:0 0 4px 4px}
+@media (min-width:700px){ .sf-arch{left:50%;right:auto;width:min(560px,70vw);transform:translateX(-50%)} .sf-arch i{top:calc(min(560px,70vw) * .6 - 2px)} .sf-arch i::after{left:calc(min(560px,70vw) * .04 - 1px);right:calc(min(560px,70vw) * .04 - 1px)} }
+#sufiTap{display:none}
+.sufi .wrap:not([style]){padding-top:calc(104px + var(--sa-t));display:flex;flex-direction:column;align-items:center}
+.sufi .wrap:not([style]) h2{order:1;margin-top:0}.sufi .wrap:not([style]) .pa{order:2}.sufi .wrap:not([style]) .num{order:3;margin-top:14px}.sufi .wrap:not([style]) .q{order:4;margin-top:10px}
+.sufi .info{--ib:rgba(26,25,32,.5)}
+@media (max-width:699px){ .hlan:nth-child(1){--ch:26px!important;--w:36px!important;left:22px!important} .hlan:nth-child(2){display:none} }
+
+/* Sufi Night, phone clean-up */
+.sf-arch path.in,.sf-arch i::after{display:none}
+.sf-arch path{stroke:rgba(232,210,168,.4)}.sf-arch i{border-color:rgba(232,210,168,.4)}
+.tapme{border:0;background:none;padding:6px 0;opacity:.8}
+@media (max-width:699px){
+  .sufi .hls{display:none}
+  .sufi .info{padding:2px 14px 12px}
+  .sufi .it{grid-template-columns:40px 1fr;gap:12px;padding:9px 0}
+  .sufi .md{width:40px;height:40px}.sufi .md b{font-size:1.15rem}.sufi .md.pin svg{width:18px;height:18px}
+  .sufi .tx strong{font-size:1.08rem}.sufi .tx small{font-size:.9rem}
+  .sufi .pill{padding:10px 6px}
+  .sf-arch{left:10px;right:30px}
+}
+
+@media (max-width:699px){
+  .sufi .hls{display:block}
+  .sufi .hlan:nth-child(1){display:block;left:18px!important;--ch:14px!important;--w:34px!important}
+  .sufi .hlan:nth-child(2){display:block;left:60px!important;--ch:52px!important;--w:26px!important}
+  .sufi .hlan:nth-child(3){display:block;right:44px!important;--ch:58px!important;--w:30px!important}
+  .sufi .hlan:nth-child(4){display:none}
+}
 </style></head>
 <body class="locked" data-tone="light">
 
@@ -764,6 +801,7 @@ body.flash .jaggo{box-shadow:inset 0 0 70px 6px rgba(255,210,140,.22)}
  <path d="M12 99H48L40 110H20Z" fill="url(#hlB)"/><circle cx="30" cy="114" r="3.4" fill="url(#hlB)"/><path d="M28.3 117h3.4L30 129z" fill="url(#hlB)"/>
 </symbol></defs></svg>
 <div class="hls" aria-hidden="true"><div class="hlan" style="left:4px;--ch:70px;--w:48px;animation-duration:3.8s;animation-delay:-1s"><i class="hl-c"></i><span class="hl-glow"></span><svg viewBox="0 0 60 132"><use href="#hlL"/></svg></div><div class="hlan" style="left:46px;--ch:150px;--w:38px;animation-duration:4.4s;animation-delay:-3s"><i class="hl-c"></i><span class="hl-glow"></span><svg viewBox="0 0 60 132"><use href="#hlL"/></svg></div><div class="hlan" style="right:48px;--ch:105px;--w:46px;animation-duration:4.1s;animation-delay:-2s"><i class="hl-c"></i><span class="hl-glow"></span><svg viewBox="0 0 60 132"><use href="#hlL"/></svg></div><div class="hlan" style="right:6px;--ch:190px;--w:36px;animation-duration:3.5s;animation-delay:-.5s"><i class="hl-c"></i><span class="hl-glow"></span><svg viewBox="0 0 60 132"><use href="#hlL"/></svg></div></div>
+  <div class="sf-arch" aria-hidden="true"><svg viewBox="0 -8 100 68" preserveAspectRatio="xMidYMin meet"><path d="M0 68V34C0 16 34 10 50 0 66 10 100 16 100 34V68"/><path class="in" d="M4 68V35C4 19 35 14 50 5 65 14 96 19 96 35V68"/><path class="fin" d="M50 -7l2.2 3.4L50 -.2l-2.2-3.2z"/></svg><i></i></div>
   <div id="sufiTap" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><span class="dot"></span></div>
   <div class="wrap">
     <p class="cap num" data-r>I · TUESDAY · 9 FEBRUARY 2027</p>
@@ -1107,7 +1145,7 @@ window.Petals2D=function(cv){
       ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.scale(Math.max(.08,Math.abs(cf))*sc,sc*(.85+.15*Math.abs(Math.sin(p.f*.7)))); ctx.globalAlpha=Math.min(1,p.life*2)*(.55+.45*p.z); ctx.drawImage(img,-img.width/2,-img.height/2); ctx.restore(); }
     requestAnimationFrame(frame); }
   requestAnimationFrame(frame);
-  return { sprites, palette(n){ if(PAL[n]) pal=n; }, rate(r){ rate=r; }, burst(x,y,n){ for(let i=0;i<(n||30);i++) spawn(x+(Math.random()-.5)*20,y+(Math.random()-.5)*20,true); }, heart(cx,cy,size){ const n=70; for(let i=0;i<n;i++){ const t=i/n*Math.PI*2, hx=16*Math.pow(Math.sin(t),3), hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)); spawn(cx+hx*size/17,cy+hy*size/17,false,.9+Math.random()*.5); const p=ps[ps.length-1]; p.vy=0; p.vx=0; p.life=.3; }
+  return { sprites, clear(){ ps.length=0; }, palette(n){ if(PAL[n]) pal=n; }, rate(r){ rate=r; }, burst(x,y,n){ for(let i=0;i<(n||30);i++) spawn(x+(Math.random()-.5)*20,y+(Math.random()-.5)*20,true); }, heart(cx,cy,size){ const n=70; for(let i=0;i<n;i++){ const t=i/n*Math.PI*2, hx=16*Math.pow(Math.sin(t),3), hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)); spawn(cx+hx*size/17,cy+hy*size/17,false,.9+Math.random()*.5); const p=ps[ps.length-1]; p.vy=0; p.vx=0; p.life=.3; }
       for(let i=0;i<26;i++){ spawn(cx+(Math.random()-.5)*size*1.2,cy+(Math.random()-.5)*size,false,.6+Math.random()*.8); const p=ps[ps.length-1]; p.vy=0; p.life=.3; } }, rain(n){ for(let i=0;i<n;i++) spawn(Math.random()*W,-20-Math.random()*H*.8); } };
 };
 </script>
@@ -1135,15 +1173,16 @@ window.Lanterns = function(canvas, opt){
         float neb=n3(vD*6.)*.6+n3(vD*14.)*.4; c+=vec3(.035,.03,.045)*smoothstep(.45,.85,neb)*smoothstep(.0,.5,y)*.8;
         vec3 sp=floor(vD*420.); float s=h(sp); float star=step(.9958,s)*smoothstep(.0,.15,y); float tw=.5+.5*sin(t*(1.2+h(sp+2.)*2.)+s*80.); vec3 sc=mix(vec3(1.,.95,.88),mix(vec3(.86,.84,1.),vec3(1.,.86,.9),h(sp+3.)),.5); c+=sc*star*tw*(.45+h(sp+1.)*1.1);
         vec3 dv=normalize(vD); float md=dot(dv,moon); float a=acos(clamp(md,-1.,1.)); const float R=.031;
-        c+=vec3(.7,.62,.52)*exp(-a*a/(R*R*6.))*.42+vec3(.4,.35,.38)*exp(-a*a/(R*R*50.))*.2;
-        if(a<R*1.06){ float r=a/R; float limb=sqrt(max(0.,1.-r*r));
-          float mar=smoothstep(.38,.75,n3(dv*120.+7.))*.26+smoothstep(.45,.8,n3(dv*300.+3.))*.12;
-          vec3 mc=vec3(1.,.95,.86)*(.74+.26*pow(limb,.5))*(1.-mar*.62)*1.22;
-          c=mix(c,mc,smoothstep(1.03,.97,r)); }
+        c+=vec3(.7,.62,.5)*exp(-a*a/(R*R*5.))*.26+vec3(.4,.35,.36)*exp(-a*a/(R*R*45.))*.12;
+        if(a<R*1.06){ vec3 ux=normalize(cross(moon,vec3(0.,1.,0.))); vec3 uy=cross(ux,moon); vec2 q=vec2(dot(dv,ux),dot(dv,uy))/R; float r=length(q);
+          float limb=sqrt(max(0.,1.-r*r)); float mar=smoothstep(.4,.75,n3(dv*120.+7.))*.18;
+          float lit=smoothstep(.93,1.06,length(q-vec2(.5,.2)));
+          vec3 mc=vec3(1.,.93,.8)*(.85+.15*limb)*(1.-mar*.6)*2.2;
+          float m=smoothstep(1.03,.97,r); c=mix(c,mc,m*lit); c+=vec3(.018,.017,.02)*m*(1.-lit); }
         gl_FragColor=vec4(c,1.); }`}));
   scene.add(sky);
   // keep the moon in the top-right of whatever screen this is
-  function placeMoon(){ cam.updateMatrixWorld(); const p=new T.Vector3(innerWidth<700?.55:.62,innerWidth<700?.5:.62,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(190).add(cam.position); sky.material.uniforms.moon.value.copy(p.normalize()); }
+  function placeMoon(){ cam.updateMatrixWorld(); const p=new T.Vector3(innerWidth<700?.3:.36,innerWidth<700?.74:.7,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(190).add(cam.position); sky.material.uniforms.moon.value.copy(p.normalize()); }
   window.__pm=placeMoon; placeMoon();
 
   /* hills: layered silhouettes */
@@ -1165,7 +1204,7 @@ window.Lanterns = function(canvas, opt){
   /* lantern body: lathe profile, emissive paper shader */
   const prof=[]; for(let i=0;i<=12;i++){ const v=i/12; prof.push(new T.Vector2(.36+.18*Math.pow(v,.8)-.04*Math.sin(v*Math.PI), v*1.15)); }
   const lgeo=new T.LatheGeometry(prof, 24);
-  const N=26;
+  const N=14;
   const lmat=new T.ShaderMaterial({uniforms:{t:{value:0}}, transparent:false, side:T.DoubleSide,
     vertexShader:`attribute float aSeed; attribute float aFade; attribute vec3 aTint; varying vec2 vUv; varying float vSeed; varying float vFade; varying vec3 vN; varying vec3 vV; varying float vDepth; varying vec3 vTint;
       void main(){ vUv=uv; vSeed=aSeed; vFade=aFade; vTint=aTint; vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.); vDepth=-mv.z; vN=normalize(normalMatrix*mat3(instanceMatrix)*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
@@ -1216,7 +1255,7 @@ window.Lanterns = function(canvas, opt){
 
   /* state */
   const L=[]; const rnd=(a,b)=>a+Math.random()*(b-a);
-  function spawn(i, initial){ const z=rnd(-70,4); const spread=Math.max(8,(12-z)*.75);
+  function spawn(i, initial){ const z=rnd(-80,-14); const spread=Math.max(8,(12-z)*.75);
     L[i]={x:rnd(-spread,spread), y: initial? rnd(0,28) : rnd(-.5,1.5), z, vy:rnd(.35,.7), seed:Math.random(), rot:Math.random()*6, s:rnd(.85,1.15), fade: initial?1:0, user:false}; aSeed[i]=L[i].seed; }
   for(let i=0;i<N;i++) spawn(i,true);
   for(let i=N;i<N+12;i++){ L[i]=null; aSeed[i]=Math.random(); }
@@ -1868,7 +1907,7 @@ function onScroll(){ const r=railPos(), y=r.p*100; rose.style.top=y+'%'; fill.st
   maxDone=Math.max(maxDone,reached);
   if(r.i!==curIdx){ curIdx=r.i; const pg=pages[r.i], m=MS[r.i]||{}; dots.forEach((d,k)=>d.classList.toggle('cur',k===r.i));
     tag.querySelector('b').innerHTML=/^\d+$/.test(m.t)?m.t:'✦'; tag.querySelector('span').textContent=(m.n||'').toUpperCase();
-    body.dataset.tone=pg.dataset.tone; Music.setTheme(pg.dataset.theme); P.palette(pg.dataset.pal); P.rate(+pg.dataset.rate||.5); revealIn(pg);
+    body.dataset.tone=pg.dataset.tone; Music.setTheme(pg.dataset.theme); P.palette(pg.dataset.pal); P.rate(+pg.dataset.rate||.5); if(pg.id==='s-sufi') P.clear(); revealIn(pg);
     if(pg.id==='s-sufi') lanternsOn(true); else lanternsOn(false); } }
 let scT=0; addEventListener('scroll',()=>{ if(!scT) scT=requestAnimationFrame(()=>{ scT=0; onScroll(); }); },{passive:true}); addEventListener('resize',onScroll);
 // pages far from the screen stop all their looping animations, so only what you see costs anything
