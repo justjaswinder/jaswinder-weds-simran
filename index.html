@@ -1931,7 +1931,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body=document.body;
 const P=Petals2D($('#petals')); P.rate(0);
-Music.useTrack('gate','gate-start.mp3'); Music.useTrack('royal','intro-song.mp3'); Music.useTrack('sufi','sufi-alfaaz.mp3',1); Music.useAlt('sufi','sufi-2.mp3',1); Music.useTrack('jaggo','jaggo-night.mp3',1); Music.useTrack('wedding','wedding-laavan.mp3',1); Music.useHit('dhol-tap.mp3');
+Music.useTrack('royal','intro-song-2.mp3'); Music.useTrack('sufi','sufi-alfaaz.mp3',1); Music.useAlt('sufi','sufi-2.mp3',1); Music.useTrack('jaggo','jaggo-night.mp3',1); Music.useTrack('wedding','wedding-laavan.mp3',1); Music.useHit('dhol-tap.mp3');
 const pages=$$('.pg');
 
 /* ---------- music button ---------- */
@@ -1956,12 +1956,12 @@ function track(ev,once){ return; /* only the opening visit is recorded (see belo
   document.head.appendChild(sc); })();
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-track]'); if(t) track(t.dataset.track,t.dataset.trackOnce!=='0'); },true);
 let env=null; const gate=$('#gate');
-function enterSite(){ track('2-entered-invite',true); if(Music.playing) Music.setTheme('royal'); setTimeout(()=>Music.warm(),2500); gate.classList.add('fade'); body.classList.remove('locked'); setTimeout(()=>{ gate.remove(); env&&env.dispose(); },1300);
+function enterSite(){ track('2-entered-invite',true); setTimeout(()=>Music.warm(),2500); gate.classList.add('fade'); body.classList.remove('locked'); setTimeout(()=>{ gate.remove(); env&&env.dispose(); },1300);
   P.palette('ruby'); P.rate(.55); P.rain(18); revealIn(pages[0]); onScroll(); }
 (async()=>{
-  if(typeof THREE!=='undefined'){ try{ env=await Envelope({ onOpen(){ track('1-opened-envelope',true); gate.classList.add('opening'); Music.start('gate'); syncBtn(); }, onDone(){ if(window.__hold) return; gate.classList.add('read'); let gone=false; const go=()=>{ if(gone) return; gone=true; enterSite(); }; const gn=$('#gateNext'); gn&&gn.addEventListener('click',go); setTimeout(go,7000); } }); }catch(e){ console.warn(e); env=null; } }
+  if(typeof THREE!=='undefined'){ try{ env=await Envelope({ onOpen(){ track('1-opened-envelope',true); gate.classList.add('opening'); Music.start('royal'); syncBtn(); }, onDone(){ if(window.__hold) return; gate.classList.add('read'); let gone=false; const go=()=>{ if(gone) return; gone=true; enterSite(); }; const gn=$('#gateNext'); gn&&gn.addEventListener('click',go); setTimeout(go,7000); } }); }catch(e){ console.warn(e); env=null; } }
   gate.classList.add('ready');
-  if(!env){ gate.classList.add('nogl'); $('#gateOpen').addEventListener('click',()=>{ Music.start('gate'); syncBtn(); enterSite(); }); }
+  if(!env){ gate.classList.add('nogl'); $('#gateOpen').addEventListener('click',()=>{ Music.start('royal'); syncBtn(); enterSite(); }); }
 })();
 
 /* ---------- timeline rail: milestones + a rose that travels between them ---------- */
