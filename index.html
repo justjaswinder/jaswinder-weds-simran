@@ -771,6 +771,26 @@ html,body{touch-action:manipulation}
 #ladi i{width:6px;height:8px;margin-left:-3px;background:radial-gradient(circle at 50% 45%,#fffdf2 0 28%,var(--c) 62%);box-shadow:0 0 4px 1px var(--c),0 0 12px 4px color-mix(in srgb,var(--c) 55%,transparent),0 0 22px 6px rgba(255,170,70,.25);animation:twon 2.8s ease-in-out infinite}
 @keyframes twon{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.82;filter:brightness(.92)}}
 body.jp #ladi i{animation:twon .3s ease-in-out infinite alternate!important}
+
+/* ===== gate: legible loader + text ===== */
+#gate .g-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(80% 60% at 50% 45%,#f6efe6,#ece3d7 70%,#e2d6c6);z-index:6}
+#gate .gl-in{position:relative;width:132px;height:132px;display:grid;place-items:center;animation:glin 1.2s cubic-bezier(.2,.7,.2,1) both}
+#gate .gl-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#gate .gl-ring circle{fill:none;stroke:rgba(168,132,74,.28);stroke-width:1.2}
+#gate .gl-ring .gl-arc{stroke:#a8844a;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:90 262;animation:glspin 1.6s linear infinite;transform-origin:60px 60px}
+#gate .gl-m{font:600 2.6rem/1 Cinzel,serif;letter-spacing:.06em;color:#7a4450;display:flex;align-items:center;gap:.12em}
+#gate .gl-m i{font:italic 500 1.9rem/1 'Cormorant Garamond',serif;color:#a8844a;margin-top:.15em}
+#gate .g-load small{font:500 .64rem/1 var(--f-caps);letter-spacing:.42em;padding-left:.42em;color:#8a6630;animation:glin 1.2s .25s both}
+@keyframes glspin{to{transform:rotate(360deg)}}
+@keyframes glin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.g-top .k{font-size:.7rem;color:#8a6630;opacity:1}
+.g-top .pa{font-size:1.08rem;color:#7a4450}
+.g-top .inv .ya{color:#7a4450;-webkit-text-fill-color:#7a4450}
+.g-top .inv .iv{background:linear-gradient(100deg,#6e3542 0 40%,#b57f86 48%,#6e3542 56% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text}
+#gate .g-foot b{font-size:.6rem;color:#8a6630}
+#gate .g-foot em{font-size:1.08rem;color:#6e3542}
+#gate .g-foot .gf-l{background:linear-gradient(90deg,transparent,#a8844a,transparent)}
+#sealCue .sc-lab b{color:#7a4450}
 </style></head>
 <body class="locked" data-tone="light">
 
@@ -784,7 +804,7 @@ body.jp #ladi i{animation:twon .3s ease-in-out infinite alternate!important}
     <span class="sc-lab"><b>TAP THE<em>wax seal</em></b><i></i></span><span class="sc-tap"><svg viewBox="0 0 24 24"><path d="M9.2 11.2V4.6a1.6 1.6 0 0 1 3.2 0v5.2l4.6.9c1.3.25 2.2 1.45 2.05 2.77l-.55 4.55A3.6 3.6 0 0 1 14.9 21.2h-2.7a3.6 3.6 0 0 1-2.9-1.45l-3.55-4.8a1.5 1.5 0 0 1 2.2-2.02z" fill="rgba(40,6,12,.55)" stroke="#f6e3b8" stroke-width="1.3" stroke-linejoin="round"/></svg></span></div>
   <button id="gateOpen">OPEN THE INVITATION</button>
   <button id="gateNext">CONTINUE &nbsp;✦</button>
-  <div class="g-load">J &amp; S</div>
+  <div class="g-load"><div class="gl-in"><svg class="gl-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle class="gl-arc" cx="60" cy="60" r="56"/></svg><span class="gl-m">J<i>&amp;</i>S</span></div><small>Jaswinder &amp; Simran</small></div>
 </div>
 
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -1411,7 +1431,7 @@ function paper(w,h,base,fib){ const c=mk(w,h), x=c.getContext('2d'), hc=mk(w,h),
   return {c,x,hc,hx}; }
 // foil: draws in color canvas as gold gradient and in metal canvas as white
 function foil(ctxs,draw){ const [x,mx,hx]=ctxs; const W=x.canvas.width,H=x.canvas.height;
-  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#a8802e'); g.addColorStop(.35,'#d9b866'); g.addColorStop(.55,'#9a7024'); g.addColorStop(.8,'#cfae5e'); g.addColorStop(1,'#8e6620');
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#8e6a1e'); g.addColorStop(.35,'#c29a44'); g.addColorStop(.55,'#7f5a18'); g.addColorStop(.8,'#b88f3e'); g.addColorStop(1,'#755214');
   x.save(); x.fillStyle=g; x.strokeStyle=g; draw(x); x.restore();
   mx.save(); mx.fillStyle='#fff'; mx.strokeStyle='#fff'; draw(mx); mx.restore();
   if(hx){ hx.save(); hx.fillStyle=gray(150); hx.strokeStyle=gray(150); draw(hx); hx.restore(); } }
@@ -1468,11 +1488,12 @@ const BP=paper(900,Math.round(H*TPX),'#d4a3a1',1400), bm=mk(BP.c.width,BP.c.heig
 
     c.lineWidth=1.6; c.beginPath(); c.moveTo(X(-.17),Y(-H*.385)); c.lineTo(X(-.035),Y(-H*.385)); c.moveTo(X(.035),Y(-H*.385)); c.lineTo(X(.17),Y(-H*.385)); c.stroke(); c.save(); c.translate(X(0),Y(-H*.385)); c.rotate(Math.PI/4); c.fillRect(-5,-5,10,10); c.restore();
   });
-  foil([x,bmx,hx],c=>{ c.save(); c.textAlign='center'; c.textBaseline='middle';
-    c.font='600 22px Cinzel, serif'; c.letterSpacing='9px'; c.fillText('THE WEDDING OF',X(0)+4,Y(-H*.2));
-    c.font='600 26px Cinzel, serif'; c.letterSpacing='10px'; c.fillText('13 · 02 · 2027',X(0)+5,Y(-H*.425));
-    c.font='600 16px Cinzel, serif'; c.letterSpacing='7px'; c.fillText('DHANI KHEOWALI  ·  PUNJAB',X(0)+3,Y(-H*.462)); c.restore(); });
-  const ruby=c=>{ c.textAlign='center'; c.textBaseline='middle'; c.font='400 118px "Mea Culpa", "Pinyon Script", cursive'; c.fillText('Jaswinder & Simran',X(0),Y(-H*.30)); };
+  const deb=c=>{ if(c===x){ c.shadowColor='rgba(80,34,24,.45)'; c.shadowBlur=3; c.shadowOffsetY=2.5; } }, MW=BP.c.width*.84;
+  [x].forEach(c=>{ c.save(); c.fillStyle='#5a2431'; c.textAlign='center'; c.textBaseline='middle'; c.shadowColor='rgba(255,246,236,.7)'; c.shadowOffsetY=1.5;
+    c.font='600 30px Cinzel, serif'; c.letterSpacing='10px'; c.fillText('THE WEDDING OF',X(0)+5,Y(-H*.2),MW);
+    c.font='600 42px Cinzel, serif'; c.letterSpacing='12px'; c.fillText('13 · 02 · 2027',X(0)+6,Y(-H*.418),MW);
+    c.font='600 24px Cinzel, serif'; c.letterSpacing='8px'; c.fillText('DHANI KHEOWALI  ·  PUNJAB',X(0)+4,Y(-H*.458),MW); c.restore(); });
+  const ruby=c=>{ c.save(); c.textAlign='center'; c.textBaseline='middle'; deb(c); c.font='400 124px "Mea Culpa", "Pinyon Script", cursive'; c.fillText('Jaswinder & Simran',X(0),Y(-H*.30),MW); c.restore(); };
   foil([x,bmx,hx],ruby);
 }
 const bN=normalFrom(BP.hc,2.2,.8);
@@ -1681,13 +1702,13 @@ function paintSeal(){
   shx.lineWidth=5; shx.beginPath(); shx.arc(c0,c0,rs*.9,0,6.283); shx.stroke();
   for(let k=0;k<36;k++){ const a=k/36*6.283; shx.beginPath(); shx.arc(c0+Math.cos(a)*rs*.82,c0+Math.sin(a)*rs*.82,3.2,0,6.283); shx.fill(); }
   for(let side of [-1,1]) for(let k=0;k<7;k++){ const a=Math.PI/2+side*(.35+k*.27); shx.save(); shx.translate(c0+Math.cos(a)*rs*.68,c0+Math.sin(a)*rs*.68); shx.rotate(a+side*.9); shx.beginPath(); shx.ellipse(0,0,13,5,0,0,6.283); shx.fill(); shx.restore(); }
-  shx.textAlign='center'; shx.textBaseline='middle'; shx.font='400 150px "Pinyon Script", cursive'; shx.fillText('J',c0-38,c0+6); shx.fillText('S',c0+40,c0+6);
-  shx.font='400 64px "Pinyon Script", cursive'; shx.fillText('&',c0+2,c0+22);
+  shx.textAlign='center'; shx.textBaseline='middle'; shx.fillStyle=gray(200); shx.font='600 118px Cinzel, "Cormorant Garamond", serif'; shx.font='600 150px Cinzel, "Cormorant Garamond", serif'; shx.fillText('J',c0-58,c0+6); shx.fillText('S',c0+58,c0+6);
+  shx.font='italic 600 58px "Cormorant Garamond", serif'; shx.fillText('&',c0+1,c0+14);
   const sm=mk(SPX,SPX), smc=sm.getContext('2d'); smc.drawImage(sealH,0,0); shx.filter='blur(1.4px)'; shx.drawImage(sm,0,0); shx.filter='none';
   // colour: deep ruby wax, darker in the well, a little gold rubbed onto the relief
   const hd=shx.getImageData(0,0,SPX,SPX).data, cid=scx.createImageData(SPX,SPX), cd=cid.data, mid=smx.createImageData(SPX,SPX), md=mid.data;
   for(let i=0;i<hd.length;i+=4){ const v=hd[i]/255; const relief=Math.max(0,Math.min(1,(v-.6)*4)), inWell=(()=>{ const p=i/4, x=p%SPX-c0, y=(p/SPX|0)-c0; return x*x+y*y<rs*rs*.93; })();
-    let r=150+v*70, g=110+v*52, b=46+v*22; md[i]=md[i+1]=md[i+2]=110; if(inWell && relief>0){ r=r*(1-relief)+236*relief; g=g*(1-relief)+200*relief; b=b*(1-relief)+130*relief; md[i]=md[i+1]=md[i+2]=110+relief*145; }
+    let r=150+v*70, g=110+v*52, b=46+v*22; md[i]=md[i+1]=md[i+2]=110; if(inWell){ if(relief<=0){ r=r*.66; g=g*.6; b=b*.55; } else { r=r*.66*(1-relief)+250*relief; g=g*.6*(1-relief)+218*relief; b=b*.55*(1-relief)+148*relief; md[i]=md[i+1]=md[i+2]=110+relief*145; } }
     cd[i]=r; cd[i+1]=g; cd[i+2]=b; cd[i+3]=255; md[i+3]=255; }
   scx.putImageData(cid,0,0); smx.putImageData(mid,0,0); }
 paintSeal();
