@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -1400,9 +1399,9 @@ const fontsReady=Promise.race([Promise.all([
 await fontsReady;
 
 let renderer; try{ renderer=new T.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,powerPreference:'high-performance'}); }catch(e){ return null; }
-const DPR=Math.min(2,devicePixelRatio||1,Math.sqrt(2.6e6/(innerWidth*innerHeight))); renderer.setPixelRatio(DPR); renderer.setSize(innerWidth,innerHeight,false);
+const MOB=innerWidth<820, DPR=Math.min(MOB?1.6:1.75,devicePixelRatio||1,Math.sqrt((MOB?1.1e6:2e6)/(innerWidth*innerHeight))); renderer.setPixelRatio(DPR); renderer.setSize(innerWidth,innerHeight,false);
 renderer.outputEncoding=T.sRGBEncoding; renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=.92;
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFShadowMap;
 const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const scene=new T.Scene(); scene.background=new T.Color(0x1a0408);
 const cam=new T.PerspectiveCamera(32,innerWidth/innerHeight,.05,50);
@@ -1454,8 +1453,8 @@ function liner(w,h){ const c=mk(w,h), x=c.getContext('2d'), m=mk(w,h), mx=m.getC
   vhx.fillStyle=gray(128); vhx.fillRect(0,0,512,512);
   for(let i=0;i<14;i++){ const y0=rr(0,512), a=rr(-.4,.4); const g=vhx.createLinearGradient(0,y0-40,0,y0+40); g.addColorStop(0,gray(128)); g.addColorStop(.5,gray(rr(150,175))); g.addColorStop(1,gray(128)); vhx.save(); vhx.translate(256,y0); vhx.rotate(a); vhx.translate(-256,-y0); vhx.fillStyle=g; vhx.fillRect(-200,y0-40,912,80); vhx.restore(); }
   const vn=normalFrom(blurCopy(vh,10),6,2);
-  const vel=new T.MeshPhysicalMaterial({map:tex(vc,true,[3,3]),normalMap:tex(vn,false,[1,1]),normalScale:new T.Vector2(.6,.6),roughness:.95,sheen:1,sheenColor:lin('#fff6ec'),sheenRoughness:.5,envMapIntensity:.2});
-  const table=new T.Mesh(new T.PlaneGeometry(14,14),vel); table.position.z=-.02; table.receiveShadow=true; scene.add(table); }
+  const vel=new T.MeshStandardMaterial({map:tex(vc,true,[3,3]),normalMap:tex(vn,false,[1,1]),normalScale:new T.Vector2(.6,.6),roughness:.95,envMapIntensity:.2});
+  const table=new T.Mesh(new T.PlaneGeometry(14,14),vel); table.position.z=-.02; table.receiveShadow=false; scene.add(table); }
 
 /* ================= envelope ================= */
 const W=1.06, H=1.48, FL=.6*H;            // envelope size, flap depth
@@ -1469,6 +1468,9 @@ const lin1=liner(900,Math.round(H*TPX));
 const linerMat=new T.MeshStandardMaterial({map:tex(lin1.c),metalnessMap:tex(lin1.m,false),metalness:1,roughness:.5,envMapIntensity:.45,color:new T.Color(.66,.63,.6)});
 // layer A: inside of the front panel (liner)
 const layerA=new T.Mesh(new T.PlaneGeometry(W,H),linerMat); layerA.position.z=0; layerA.receiveShadow=true; env.add(layerA);
+{ const sc=mk(256,320), sx=sc.getContext('2d'); sx.filter='blur(18px)'; sx.fillStyle='rgba(70,40,30,.55)'; sx.fillRect(48,52,160,216); sx.filter='none';
+  const sm=new T.Mesh(new T.PlaneGeometry(W*1.6,H*1.48),new T.MeshBasicMaterial({map:tex(sc),transparent:true,depthWrite:false,opacity:.75}));
+  sm.position.set(.035,-.05,-.017); sm.renderOrder=-1; env.add(sm); }
 // layer B: back pockets (side flaps + bottom flap) with an open V at the top
 const SFy=.10*H, SFx=.14*W, BFy=.06*H;
 const bShape=new T.Shape(); bShape.moveTo(-W/2,-H/2); bShape.lineTo(W/2,-H/2); bShape.lineTo(W/2,H/2);
@@ -1488,12 +1490,13 @@ const BP=paper(900,Math.round(H*TPX),'#d4a3a1',1400), bm=mk(BP.c.width,BP.c.heig
 
     c.lineWidth=1.6; c.beginPath(); c.moveTo(X(-.17),Y(-H*.385)); c.lineTo(X(-.035),Y(-H*.385)); c.moveTo(X(.035),Y(-H*.385)); c.lineTo(X(.17),Y(-H*.385)); c.stroke(); c.save(); c.translate(X(0),Y(-H*.385)); c.rotate(Math.PI/4); c.fillRect(-5,-5,10,10); c.restore();
   });
-  const deb=c=>{ if(c===x){ c.shadowColor='rgba(80,34,24,.45)'; c.shadowBlur=3; c.shadowOffsetY=2.5; } }, MW=BP.c.width*.84;
-  [x].forEach(c=>{ c.save(); c.fillStyle='#5a2431'; c.textAlign='center'; c.textBaseline='middle'; c.shadowColor='rgba(255,246,236,.7)'; c.shadowOffsetY=1.5;
-    c.font='600 30px Cinzel, serif'; c.letterSpacing='10px'; c.fillText('THE WEDDING OF',X(0)+5,Y(-H*.2),MW);
-    c.font='600 42px Cinzel, serif'; c.letterSpacing='12px'; c.fillText('13 · 02 · 2027',X(0)+6,Y(-H*.418),MW);
-    c.font='600 24px Cinzel, serif'; c.letterSpacing='8px'; c.fillText('DHANI KHEOWALI  ·  PUNJAB',X(0)+4,Y(-H*.458),MW); c.restore(); });
-  const ruby=c=>{ c.save(); c.textAlign='center'; c.textBaseline='middle'; deb(c); c.font='400 124px "Mea Culpa", "Pinyon Script", cursive'; c.fillText('Jaswinder & Simran',X(0),Y(-H*.30),MW); c.restore(); };
+  const MW=BP.c.width*.84; let NF=112; x.save(); for(;NF>60;NF-=3){ x.font=`400 ${NF}px "Great Vibes", "Pinyon Script", cursive`; if(x.measureText('Jaswinder & Simran').width<=MW) break; } x.restore();
+  [x].forEach(c=>{ c.save(); c.fillStyle='#5a2431'; c.textAlign='center'; c.textBaseline='middle';
+    c.font='600 30px Cinzel, serif'; c.letterSpacing='10px'; c.fillText('THE WEDDING OF',X(0)+5,Y(-H*.2));
+    c.font='600 42px Cinzel, serif'; c.letterSpacing='12px'; c.fillText('13 · 02 · 2027',X(0)+6,Y(-H*.418));
+    c.font='600 24px Cinzel, serif'; c.letterSpacing='8px'; c.fillText('DHANI KHEOWALI  ·  PUNJAB',X(0)+4,Y(-H*.458)); c.restore(); });
+  const ruby=c=>{ c.save(); c.textAlign='center'; c.textBaseline='middle'; c.font=`400 ${NF}px "Great Vibes", "Pinyon Script", cursive`; c.fillText('Jaswinder & Simran',X(0),Y(-H*.30)); c.restore(); };
+  x.save(); x.globalAlpha=.22; x.fillStyle='#4a1e18'; x.translate(0,2.5); ruby(x); x.restore();
   foil([x,bmx,hx],ruby);
 }
 const bN=normalFrom(BP.hc,2.2,.8);
@@ -1765,7 +1768,7 @@ const pm=new T.PMREMGenerator(renderer), es=new T.Scene();
   const et=new T.CanvasTexture(ec); et.encoding=T.sRGBEncoding; es.add(new T.Mesh(new T.SphereGeometry(10,48,24),new T.MeshBasicMaterial({map:et,side:T.BackSide}))); }
 scene.environment=pm.fromScene(es,.02).texture;
 scene.add(new T.HemisphereLight(0xffe9d6,0x2a0810,.22));
-const key=new T.DirectionalLight(0xffe2bf,1.35); key.position.set(-2.2,2.8,6); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+const key=new T.DirectionalLight(0xffe2bf,1.35); key.position.set(-2.2,2.8,6); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.radius=3;
 Object.assign(key.shadow.camera,{left:-2.2,right:2.2,top:2.6,bottom:-2.6,near:1,far:14}); key.shadow.bias=-.0004; key.shadow.normalBias=.004; scene.add(key);
 const fill=new T.DirectionalLight(0xffc7a0,.35); fill.position.set(3,-2,4); scene.add(fill);
 const spot=new T.SpotLight(0xfff0d8,.55,12,.42,.9,1.2); spot.position.set(0,-.6,5.5); spot.target.position.set(0,0,0); scene.add(spot,spot.target);
@@ -1860,7 +1863,7 @@ function render(){ const now=performance.now(), t=(now-t0)/1000, dt=Math.min(.05
   spMat.uniforms.t.value=t; rays.rotation.z=t*.05; stepIdle(dt,t); if(FPs.length) stepFall(dt,t); if(RSIM.mesh.visible&&ribbonMat.opacity>.01) RSIM.step(dt);
   if(done){ scroll.position.z=scrollEndZ+Math.sin(t*1.1)*.012; scroll.rotation.x=Math.sin(t*.7)*.02; scroll.rotation.y=Math.sin(t*.9)*.025; }
   renderer.render(scene,cam); }
-function frame(){ if(!running) return; try{ render(); }catch(e){ console.error(e); running=false; } requestAnimationFrame(frame); }
+let lastF=0; function frame(now){ if(!running) return; requestAnimationFrame(frame); if(!opened && now-lastF<31) return; lastF=now; try{ render(); }catch(e){ console.error(e); running=false; } }
 requestAnimationFrame(frame);
 
 
@@ -2215,6 +2218,4 @@ $('#shareBtn')&&$('#shareBtn').addEventListener('click',async()=>{ const b=$('#s
 window.__page={P,enterSite,onScroll};
 })();
 </script>
-</body></html>
-
 </body></html>
