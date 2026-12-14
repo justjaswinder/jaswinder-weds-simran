@@ -699,6 +699,78 @@ html,body{touch-action:manipulation}
 .count .scratch{width:min(84vw,340px);margin-top:28px}
 .count .cal{margin-top:28px}
 .count .cal .cap{font-size:.52rem}
+
+/* ===== Jaggo: visible stage lights + natural celebration ===== */
+.sharpy .beam{mix-blend-mode:normal;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 90%,#fff) 0%,color-mix(in srgb,var(--bc) 50%,transparent) 20%,color-mix(in srgb,var(--bc) 16%,transparent) 58%,transparent 90%);filter:blur(3px)}
+.sharpy .beam+.beam{background:linear-gradient(180deg,#fff6e4 0%,color-mix(in srgb,var(--bc) 45%,transparent) 16%,transparent 66%);filter:blur(1.5px)}
+.sharpy .head{background:linear-gradient(160deg,#5c4038,#2f201c 60%,#1e1412);box-shadow:0 0 0 1px #c99a4e,0 4px 10px rgba(80,40,30,.35)}
+.sharpy .lens{box-shadow:0 0 12px 4px var(--bc),0 0 28px 10px color-mix(in srgb,var(--bc) 45%,transparent)}
+.jdim{position:fixed;inset:0;z-index:28;pointer-events:none;background:radial-gradient(70% 55% at 50% 55%,rgba(60,26,16,.12),rgba(48,20,14,.5));animation:jdim 4.6s ease forwards}
+@keyframes jdim{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.jfx{position:fixed;inset:0;width:100%;height:100%;z-index:29;pointer-events:none}
+.jparty{z-index:31}
+.jparty b{background:linear-gradient(100deg,#b8742a 0%,#f2c46a 30%,#fff3cf 45%,#f2c46a 60%,#b8742a 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 1px rgba(60,25,10,.55)) drop-shadow(0 0 22px rgba(255,190,100,.55))}
+.jparty em{color:#fff4e2;text-shadow:0 1px 8px rgba(40,15,8,.8)}
+.jparty.on{animation:jp2 4.2s cubic-bezier(.2,.8,.2,1) forwards}
+.jparty.on b{animation:jshine 2.4s ease-in-out .3s 1 both}
+@keyframes jp2{0%{opacity:0;transform:translateY(14px) scale(.92)}12%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes jshine{from{background-position:100% 0}to{background-position:-60% 0}}
+.sharpy .beam{opacity:.5}
+.jdim{z-index:38}.jfx{z-index:39}.jparty{z-index:42}
+.jparty{padding:34px 0 30px;background:radial-gradient(closest-side,rgba(52,22,12,.62),rgba(52,22,12,.32) 60%,transparent)}
+
+/* ===== Jaggo moving-head lights (volumetric) ===== */
+.mh{position:absolute;top:calc(22px + var(--sa-t,0px));width:0;height:0;z-index:3;pointer-events:none;--bc:#f5a742;--fl:.5}
+.mh.sl{left:44px}.mh.sr{right:58px}
+.mh .glow{position:absolute;left:-90px;top:-70px;width:180px;height:150px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bc) 38%,transparent),transparent);opacity:calc(.4 + var(--fl)*.6);transition:background .8s}
+.mh .yoke{position:absolute;left:-17px;top:-14px;width:34px;height:22px;border:3px solid #3a2a24;border-top-width:5px;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 -2px 0 #c99a4e inset}
+.mh .yoke::before{content:"";position:absolute;left:50%;top:-12px;width:10px;height:9px;margin-left:-5px;background:#2e211c;border-radius:2px}
+.mh .arm{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.mh .head{position:absolute;left:-12px;top:-9px;width:24px;height:30px;border-radius:6px 6px 9px 9px;background:linear-gradient(90deg,#1c1310,#4a372f 45%,#251a16);box-shadow:0 0 0 1px rgba(201,154,78,.7),0 3px 8px rgba(60,30,20,.35)}
+.mh .head::before{content:"";position:absolute;left:-4px;top:8px;width:32px;height:6px;border-radius:3px;background:#2e211c;box-shadow:0 0 0 1px rgba(201,154,78,.6)}
+.mh .lens{position:absolute;left:3px;bottom:-3px;width:18px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#fff 0 30%,color-mix(in srgb,var(--bc) 70%,#fff) 55%,var(--bc) 80%);box-shadow:0 0 10px 3px color-mix(in srgb,var(--bc) 80%,#fff),0 0 34px 12px color-mix(in srgb,var(--bc) 45%,transparent);opacity:var(--fl)}
+.mh .lens::after{content:"";position:absolute;left:50%;top:50%;width:110px;height:2px;margin:-1px 0 0 -55px;background:linear-gradient(90deg,transparent,rgba(255,250,235,.9),transparent);opacity:calc(var(--fl)*.8)}
+.mh .beam{position:absolute;left:-200px;top:18px;width:400px;height:130vh;transform-origin:50% 0;opacity:.6;transition:background .8s;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 80%,#fff) 0%,color-mix(in srgb,var(--bc) 62%,transparent) 10%,color-mix(in srgb,var(--bc) 30%,transparent) 40%,color-mix(in srgb,var(--bc) 10%,transparent) 70%,transparent 92%);
+  -webkit-mask:conic-gradient(from 168deg at 50% 0,transparent 0deg,#000 9deg,#000 15deg,transparent 24deg);mask:conic-gradient(from 168deg at 50% 0,transparent 0deg,#000 9deg,#000 15deg,transparent 24deg)}
+.mh .beam.core{background:linear-gradient(180deg,#fffaf0 0%,color-mix(in srgb,var(--bc) 55%,#fff) 8%,color-mix(in srgb,var(--bc) 40%,transparent) 35%,transparent 75%);
+  -webkit-mask:conic-gradient(from 175.5deg at 50% 0,transparent 0deg,#000 2.6deg,#000 6.4deg,transparent 9deg);mask:conic-gradient(from 175.5deg at 50% 0,transparent 0deg,#000 2.6deg,#000 6.4deg,transparent 9deg)}
+.mh .beam.haze{background-image:radial-gradient(1.2px 1.2px at 20% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 70% 60%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 40% 80%,#fff8e0 50%,transparent),radial-gradient(1px 1px at 85% 15%,#fff 50%,transparent),radial-gradient(160px 220px at 50% 40%,color-mix(in srgb,var(--bc) 22%,transparent),transparent);
+  background-size:46px 58px,62px 74px,54px 90px,70px 66px,400px 520px;background-repeat:repeat,repeat,repeat,repeat,repeat-y}
+@keyframes hz{to{background-position:20px 300px,-30px 260px,10px 340px,-16px 280px,0 520px}}
+@media (min-width:700px){ .mh.sl{left:9%} .mh.sr{right:9%} }
+@media (prefers-reduced-motion:reduce){ .mh .beam.haze{animation:none} }
+.mh .beam{mix-blend-mode:normal}
+.mh.sl{left:66px}.mh.sr{right:88px}
+.mh .beam:not(.core):not(.haze){background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 92%,#fff) 0%,color-mix(in srgb,var(--bc) 82%,transparent) 10%,color-mix(in srgb,var(--bc) 50%,transparent) 38%,color-mix(in srgb,var(--bc) 22%,transparent) 68%,transparent 94%)}
+@media (min-width:700px){ .mh.sl{left:12%} .mh.sr{right:12%} }
+.jaggo .jdim{position:absolute;z-index:2}
+
+/* smooth + cleaner beams */
+@property --bc{syntax:'<color>';inherits:true;initial-value:#f4ad48}
+.mh{transition:--bc 3s ease}
+.mh .arm{will-change:transform}
+.mh .beam{will-change:opacity;transition:none}
+.mh .lens{opacity:1}
+.mh .lens::after{opacity:.55}
+.mh .glow{opacity:.75}
+.mh .beam:not(.core):not(.haze){background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 70%,#fff) 0%,color-mix(in srgb,var(--bc) 78%,transparent) 8%,color-mix(in srgb,var(--bc) 46%,transparent) 30%,color-mix(in srgb,var(--bc) 18%,transparent) 58%,transparent 82%);
+  -webkit-mask:conic-gradient(from 169deg at 50% 0,transparent 0deg,#000 7deg,#000 15deg,transparent 22deg);mask:conic-gradient(from 169deg at 50% 0,transparent 0deg,#000 7deg,#000 15deg,transparent 22deg)}
+.mh .beam.core{background:linear-gradient(180deg,#fffdf6 0%,color-mix(in srgb,var(--bc) 35%,#fff) 10%,color-mix(in srgb,var(--bc) 45%,transparent) 32%,transparent 70%)}
+
+/* floor-mounted moving heads, bottom corners of the first screen */
+.mh.up{top:calc(100svh - 226px);z-index:3}
+.mh.up.sbl{left:30px}.mh.up.sbr{right:62px;left:auto}
+.mh.up .yoke{transform:rotate(180deg);top:-6px}
+.mh.up .glow{top:-80px}
+@media (min-width:700px){ .mh.up{top:calc(100svh - 170px)} .mh.up.sbl{left:8%} .mh.up.sbr{right:8%} }
+.mh.up,.mh.up[class]{top:auto;bottom:calc(14px + var(--sa-b,0px))}
+@media (min-width:700px){ .mh.up{top:auto;bottom:40px} }
+
+/* ladi: always glowing (not only during the dhol party) */
+#ladi i{width:6px;height:8px;margin-left:-3px;background:radial-gradient(circle at 50% 45%,#fffdf2 0 28%,var(--c) 62%);box-shadow:0 0 4px 1px var(--c),0 0 12px 4px color-mix(in srgb,var(--c) 55%,transparent),0 0 22px 6px rgba(255,170,70,.25);animation:twon 2.8s ease-in-out infinite}
+@keyframes twon{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.82;filter:brightness(.92)}}
+body.jp #ladi i{animation:twon .3s ease-in-out infinite alternate!important}
 </style></head>
 <body class="locked" data-tone="light">
 
@@ -826,8 +898,10 @@ html,body{touch-action:manipulation}
 <section class="pg jaggo" id="s-jaggo" data-label="11 Feb · Jaggo" data-theme="jaggo" data-pal="jaggo" data-rate=".35" data-tone="light">
   <div class="jg-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div id="ladi"></div>
-  <div class="sharpy sl" aria-hidden="true"><i class="beam"></i><i class="beam"></i><span class="head"><b class="lens"></b></span></div>
-  <div class="sharpy sr" aria-hidden="true"><i class="beam"></i><i class="beam"></i><span class="head"><b class="lens"></b></span></div>
+  <div class="mh sl" aria-hidden="true"><span class="glow"></span><span class="yoke"></span><div class="arm"><i class="beam"></i><i class="beam haze"></i><i class="beam core"></i><span class="head"><b class="lens"></b></span></div></div>
+  <div class="mh sr" aria-hidden="true"><span class="glow"></span><span class="yoke"></span><div class="arm"><i class="beam"></i><i class="beam haze"></i><i class="beam core"></i><span class="head"><b class="lens"></b></span></div></div>
+  <div class="mh up sbl" aria-hidden="true"><span class="glow"></span><span class="yoke"></span><div class="arm"><i class="beam"></i><i class="beam haze"></i><i class="beam core"></i><span class="head"><b class="lens"></b></span></div></div>
+  <div class="mh up sbr" aria-hidden="true"><span class="glow"></span><span class="yoke"></span><div class="arm"><i class="beam"></i><i class="beam haze"></i><i class="beam core"></i><span class="head"><b class="lens"></b></span></div></div>
   <div class="wrap jg">
     <div class="ga-wrap" data-r><svg class="gaagar" viewBox="0 0 80 92" aria-hidden="true"><defs><linearGradient id="gaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8"/><stop offset=".5" stop-color="#e2bd6a"/><stop offset="1" stop-color="#a87a2c"/></linearGradient>
   <radialGradient id="flG" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient></defs>
@@ -2037,27 +2111,53 @@ addEventListener('resize',()=>lan&&lan.resize());
     const col=row%2?'#c99a46':'#e6c374'; diamond(cx,cy,D-3,col,.38,'#f6e2a8'); }
   $('#s-jaggo').style.setProperty('--phulkari',`url(${c.toDataURL('image/png')})`);
   // ladi lights
-  const L=$('#ladi'), cols=['#fff1cf','#ffe0a0','#ffd27a','#fff7e6'], NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 100 80'); sv.setAttribute('preserveAspectRatio','none'); L.appendChild(sv);
-  [[0,1,4,30,26],[0,.5,4,16,12],[.5,1,4,16,12]].forEach(([a,b,y0,sag,n],si)=>{ const pth=document.createElementNS(NS,'path'); pth.setAttribute('d',`M${a*100} ${y0} Q${(a+b)*50} ${y0+sag*2} ${b*100} ${y0}`); pth.setAttribute('fill','none'); pth.setAttribute('stroke','rgba(232,207,142,.35)'); pth.setAttribute('stroke-width','1'); pth.setAttribute('vector-effect','non-scaling-stroke'); sv.appendChild(pth);
+  const L=$('#ladi'), cols=['#ffb43a','#ff9a3c','#ffc24f','#ff8f5a'], NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 100 80'); sv.setAttribute('preserveAspectRatio','none'); L.appendChild(sv);
+  [[0,1,4,30,26],[0,.5,4,16,12],[.5,1,4,16,12]].forEach(([a,b,y0,sag,n],si)=>{ const pth=document.createElementNS(NS,'path'); pth.setAttribute('d',`M${a*100} ${y0} Q${(a+b)*50} ${y0+sag*2} ${b*100} ${y0}`); pth.setAttribute('fill','none'); pth.setAttribute('stroke','rgba(120,82,40,.45)'); pth.setAttribute('stroke-width','1'); pth.setAttribute('vector-effect','non-scaling-stroke'); sv.appendChild(pth);
     for(let k=1;k<n;k++){ const u=k/n, xx=(a+(b-a)*u)*100, yy=y0+sag*4*u*(1-u)*.5*2; const s=document.createElement('i'); s.style.left=xx+'%'; s.style.top=(yy+1)+'px'; s.style.setProperty('--c',cols[(k+si)%cols.length]); s.style.animationDelay=(Math.random()*3.2).toFixed(2)+'s'; L.appendChild(s); } });
   const dh=$('#dhol'), box=$('.dholbox'), hoye=$('.hoye'); let hc=0;
   dh.addEventListener('click',e=>{ const r=dh.getBoundingClientRect(), side=(e.clientX||r.left+r.width*.3)-r.left<r.width/2?'l':'r';
     Music.hit.dhol(side); box.classList.add('tapped'); dh.classList.remove('hit','hl','hr'); void dh.offsetWidth; dh.classList.add('hit',side==='l'?'hl':'hr');
     const rp=document.createElement('span'); rp.className='ripple'; rp.style.left=((e.clientX||r.left+r.width/2)-r.left)+'px'; rp.style.top=((e.clientY||r.top+r.height/2)-r.top)+'px'; box.appendChild(rp); setTimeout(()=>rp.remove(),750);
     if(++hc%2===1){ hoye.textContent=['ਹੋਏ!','ਬੱਲੇ!','ਸ਼ਾਵਾ!'][(hc>>1)%3]; hoye.classList.remove('on'); void hoye.offsetWidth; hoye.classList.add('on'); }
-    P.palette('jaggo'); P.burst(e.clientX||r.left+r.width/2,(e.clientY||r.top+r.height/2),22); body.classList.add('flash'); setTimeout(()=>body.classList.remove('flash'),220); light(); });
+    P.palette('jaggo'); if(!partying) P.burst(e.clientX||r.left+r.width/2,(e.clientY||r.top+r.height/2),12); body.classList.add('flash'); setTimeout(()=>body.classList.remove('flash'),220); light(); });
   // josh-meter: every beat lights a diya; stop drumming and they slowly go out. Light all seven and the village wakes up.
   const dy=$$('.diyas i'), dyBox=$('.diyas'), dHint=$('#dhHint'), party=$('.jparty'); let lit=0, lastBeat=0, partying=false;
   const hints=['<span class="gk-s">ਢੋਲ ਵਜਾਓ</span> · LIGHT ALL 7 DIYAS','KEEP THE BEAT GOING…','<span class="gk-s">ਹੋਰ ਜ਼ੋਰ ਨਾਲ!</span> · LOUDER!','<span class="gk-s">ਬੱਸ ਥੋੜ੍ਹਾ ਹੋਰ</span> · ALMOST THERE'];
   function paint(){ dy.forEach((d,i)=>d.classList.toggle('on',i<lit)); if(!partying) dHint.innerHTML=hints[lit===0?0:lit<3?1:lit<6?2:3]; }
   function light(){ lastBeat=performance.now(); if(partying) return; lit=Math.min(7,lit+1); paint(); if(lit===7) celebrate(); }
-  function celebrate(){ track('fun/jaggo-village-awake',true); partying=true; dyBox.classList.add('full'); party.classList.remove('on'); void party.offsetWidth; party.classList.add('on'); body.classList.add('jp');
+  function celebrate(){ track('fun/jaggo-village-awake',true); if(party.parentNode!==body) body.appendChild(party); partying=true; dyBox.classList.add('full'); party.classList.remove('on'); void party.offsetWidth; party.classList.add('on'); body.classList.add('jp');
     dHint.innerHTML='<span class="gk-s">ਬੱਲੇ ਬੱਲੇ!</span> · THE VILLAGE IS AWAKE';
     [0,140,280,420,520,620,760].forEach((t,i)=>setTimeout(()=>Music.hit.dhol(i%2?'r':'l'),t));
-    P.palette('jaggo'); P.rain(55); const r=dh.getBoundingClientRect(); [0,250,500].forEach(t=>setTimeout(()=>P.burst(r.left+r.width*(.2+Math.random()*.6),r.top+r.height*.3,40),t));
-    setTimeout(()=>{ body.classList.remove('jp'); dyBox.classList.remove('full'); },2600);
+    partyFX(); setTimeout(()=>{ body.classList.remove('jp'); dyBox.classList.remove('full'); },4200);
     setTimeout(()=>{ partying=false; lit=0; paint(); },7000); }
   setInterval(()=>{ if(!partying&&lit>0&&performance.now()-lastBeat>1500){ lit--; paint(); } },700);
+  // natural celebration: lights dim, golden anar fireworks + embers rising from the dhol
+  function partyFX(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const dim=document.createElement('div'); dim.className='jdim'; const js=$('#s-jaggo'); js.insertBefore(dim,js.querySelector('.mh'));
+    const cv=document.createElement('canvas'); cv.className='jfx'; document.body.appendChild(cv);
+    const dpr=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext('2d'); c.scale(dpr,dpr);
+    body.classList.add('jfx-on');
+    const PAL=[['#ffd27a','#fff4d6'],['#ffb84a','#ffe6a8'],['#ffe7b0','#ffffff'],['#f7a35c','#ffd9a8'],['#f2c46a','#fff0c8']];
+    const rk=[], sp=[], em=[], db=dh.getBoundingClientRect(), R=Math.random;
+    [[.5,0],[.24,380],[.76,700],[.38,1150],[.64,1500],[.5,2100]].forEach(([x,d])=>setTimeout(()=>{ rk.push({x:W*(x+(R()-.5)*.08),y:H+10,vx:(R()-.5)*.6,vy:-(H*.0105+R()*2.2),ty:H*(.14+R()*.2),pal:PAL[(R()*PAL.length)|0]}); },d));
+    function burst(x,y,pal){ const n=70+(R()*30|0), big=Math.min(W,H)/150; for(let i=0;i<n;i++){ const a=R()*6.283, v=(.6+Math.pow(R(),.6)*2.6)*big; sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,dec:.008+R()*.007,s:1+R()*1.3,col:R()<.25?pal[1]:pal[0],fl:R()<.5}); }
+      for(let i=0;i<14;i++) sp.push({x,y,vx:(R()-.5)*1.2,vy:(R()-.5)*1.2,life:1,dec:.03,s:2.6,col:'#fff8e6',fl:false}); }
+    const t0=performance.now(); let last=t0;
+    (function f(now){ const dt=Math.min(2.5,(now-last)/16.7); last=now; const el=now-t0;
+      c.globalCompositeOperation='destination-out'; c.fillStyle='rgba(0,0,0,.22)'; c.fillRect(0,0,W,H); c.globalCompositeOperation='lighter';
+      for(let i=rk.length-1;i>=0;i--){ const r=rk[i]; r.x+=r.vx*dt; r.y+=r.vy*dt; r.vy+=.045*dt;
+        c.fillStyle='rgba(255,214,150,.9)'; c.beginPath(); c.arc(r.x,r.y,1.6,0,6.283); c.fill();
+        if(R()<.7) em.push({x:r.x+(R()-.5)*2,y:r.y+4,vx:(R()-.5)*.4,vy:.4+R()*.6,life:.6,dec:.03,s:.9});
+        if(r.y<=r.ty||r.vy>=-.5){ burst(r.x,r.y,r.pal); rk.splice(i,1); } }
+      if(el<3000) for(let k=0;k<2;k++) em.push({x:db.left+db.width*(.15+R()*.7),y:db.top+db.height*(.2+R()*.4),vx:(R()-.5)*.5,vy:-(1+R()*1.6),life:1,dec:.007+R()*.008,s:.8+R()*1.4,w:R()*6.28});
+      for(const a of [sp,em]) for(let i=a.length-1;i>=0;i--){ const p=a[i];
+        if(a===sp){ p.vx*=Math.pow(.965,dt); p.vy=p.vy*Math.pow(.965,dt)+.035*dt; } else { p.w=(p.w||0)+.06*dt; p.vx+=Math.sin(p.w)*.02*dt; }
+        p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=p.dec*dt; if(p.life<=0){ a.splice(i,1); continue; }
+        let al=p.life; if(p.fl&&p.life<.45) al*=R()<.5?.15:1;
+        c.globalAlpha=al*.35; c.fillStyle=p.col||'#ffc770'; c.beginPath(); c.arc(p.x,p.y,p.s*2.6,0,6.283); c.fill();
+        c.globalAlpha=al; c.beginPath(); c.arc(p.x,p.y,p.s,0,6.283); c.fill(); }
+      c.globalAlpha=1;
+      if(el<4600) requestAnimationFrame(f); else { cv.remove(); dim.remove(); body.classList.remove('jfx-on'); } })(t0); }
 })();
 
 /* ---------- wedding: tap names for petals ---------- */
@@ -2074,22 +2174,21 @@ $$('.tline button').forEach(b=>b.dataset.track='action/timeline-'+b.querySelecto
 $('#waBtn')&&($('#waBtn').href='https://wa.me/?text='+encodeURIComponent(WA_TEXT));
 $('#shareBtn')&&$('#shareBtn').addEventListener('click',async()=>{ const b=$('#shareBtn'); try{ await navigator.clipboard.writeText(INVITE_URL); b.textContent='LINK COPIED ✓'; }catch(e){ try{ if(navigator.share) await navigator.share({title:'Jaswinder & Simran',text:WA_TEXT,url:INVITE_URL}); }catch(_){} } setTimeout(()=>b.textContent='COPY LINK',2200); });
 /* ---------- Jaggo: sharpy moving-head lights synced to the music ---------- */
-(function sharpy(){ const sec=$('#s-jaggo'), rigs=$$('.sharpy'); if(!rigs.length) return;
-  const COLS=['#ffd98a','#fff1d0','#f6c26b','#ffcfae','#f3e0b0','#e9b46a'];
-  let on=false, avg=.2, last=0, ci=0, pos=0, flashT=0, t0=performance.now();
-  new IntersectionObserver(es=>es.forEach(e=>{ const was=on; on=e.isIntersecting; if(on&&!was) requestAnimationFrame(loop); }),{threshold:.05}).observe(sec);
-  function setCol(c){ rigs.forEach((r,k)=>r.style.setProperty('--bc',COLS[(c+k*3)%COLS.length])); }
-  setCol(0);
-  function loop(now){ if(!on) return; const t=(now-t0)/1000, L=Music.level?Music.level():0, bass=L?L.bass:0;
-    avg+= (bass-avg)*.05; let beat=false;
-    if(bass>.32 && bass>avg*1.18 && now-last>230){ beat=true; last=now; }
-    if(!L){ if(now-last>470){ beat=true; last=now; } }            // no music: keep a steady pulse
-    if(beat){ flashT=1; if(Math.random()<.35){ ci++; setCol(ci); } if(Math.random()<.3) pos=(pos+1)%3; }
-    flashT*=.86;
-    rigs.forEach((r,k)=>{ const sd=k?1:-1, base=[24,40,12][pos]*sd, sw=Math.sin(t*(1.1+k*.2)+k*1.7)*22*sd, tilt=base+sw;
-      const pulse=(.3+.7*Math.max(flashT, L? Math.min(1,bass*1.2):.35))*.55;
-      r.querySelectorAll('.beam').forEach((b,j)=>{ b.style.transform=`rotate(${tilt+(j?16*sd:-6*sd)}deg)`; b.style.opacity=(pulse*(j?.7:1)).toFixed(3); });
-      r.querySelector('.lens').style.opacity=(.5+.5*Math.max(flashT,.2)).toFixed(3); });
+(function sharpy(){ const sec=$('#s-jaggo'), rigs=$$('.mh'); if(!rigs.length) return;
+  // smooth, time-based sweep (no jumps) — beams drift like a slow-programmed moving head
+  const COLS=['#f4ad48','#f7bd5e','#f1a05a','#f5b552'];
+  let on=false, e=.3, ph=0, sp=1, prev=performance.now(), ci=0;
+  const arms=rigs.map(r=>r.querySelector('.arm')), beams=rigs.map(r=>[...r.querySelectorAll('.beam')]);
+  new IntersectionObserver(es=>es.forEach(x=>{ const was=on; on=x.isIntersecting; if(on&&!was){ prev=performance.now(); requestAnimationFrame(loop); } }),{threshold:.05}).observe(sec);
+  function setCol(){ rigs.forEach((r,k)=>r.style.setProperty('--bc',COLS[(ci+k)%COLS.length])); } setCol();
+  setInterval(()=>{ if(on){ ci++; setCol(); } },7000);
+  function loop(now){ if(!on) return; const dt=Math.min(.05,(now-prev)/1000); prev=now;
+    const L=Music.level?Music.level():0, bass=L?L.bass:.35, party=document.body.classList.contains('jfx-on');
+    sp+=((party?1.8:1)-sp)*Math.min(1,dt*1.5); ph+=dt*sp; e+=(Math.min(1,bass*1.3)-e)*Math.min(1,dt*2.2);
+    rigs.forEach((r,k)=>{ const up=k>1, sd=(k%2)?1:-1, o=k*2.1+(up?1.3:0);
+      let a=(18+22*Math.sin(ph*2.1+o)+5*Math.sin(ph*4.3+o*1.7))*sd; if(up) a=180-a*.8;
+      arms[k].style.transform=`rotate(${a.toFixed(2)}deg)`;
+      const op=((party?.95:.8)+.15*e)*(up?.72:1); beams[k][0].style.opacity=op.toFixed(3); beams[k][1].style.opacity=(op*.7).toFixed(3); beams[k][2].style.opacity=Math.min(1,op*1.1).toFixed(3); });
     requestAnimationFrame(loop); }
 })();
 window.__page={P,enterSite,onScroll};
