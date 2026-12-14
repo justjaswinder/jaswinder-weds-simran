@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -790,6 +791,8 @@ body.jp #ladi i{animation:twon .3s ease-in-out infinite alternate!important}
 #gate .g-foot em{font-size:1.08rem;color:#6e3542}
 #gate .g-foot .gf-l{background:linear-gradient(90deg,transparent,#a8844a,transparent)}
 #sealCue .sc-lab b{color:#7a4450}
+.lin .lin-d{display:block;font:inherit;margin-top:.9em}
+.sufi::after{background:linear-gradient(180deg,rgba(30,4,8,.16) 0%,rgba(30,4,8,0) 30%,rgba(30,4,8,0) 65%,rgba(40,4,8,.32) 100%)}
 </style></head>
 <body class="locked" data-tone="light">
 
@@ -833,10 +836,10 @@ body.jp #ladi i{animation:twon .3s ease-in-out infinite alternate!important}
       <p class="lead" data-r style="--d:10">Together with our families, we joyfully invite you to celebrate our wedding</p>
       <div class="family" data-r style="--d:11">
         <span class="f-l split" style="--d:11">SON OF</span>
-        <p class="f-n">Sardar Ajaib Singh Chahal <i>&amp;</i> Sardarni Jaspal Kaur</p>
+        <p class="f-n">Sardar Ajaib Singh Chahal <i>&amp;</i> Sardarni Jaspal Kaur Chahal</p>
         <span class="f-orn"><b></b></span>
-        <span class="f-l split" style="--d:12">WITH THE HEAVENLY BLESSINGS OF</span>
-        <p class="f-n f-late">Late Sardar Ranjit Singh Chahal</p>
+        <span class="f-l split" style="--d:11">DAUGHTER OF</span>
+        <p class="f-n">Sardar Guriqbal Singh Pannu <i>&amp;</i> Sardarni Jatinder Kaur Pannu</p>
       </div>
       <p class="cap tl-cap split" data-r style="--d:12">FEBRUARY 2027 · THREE CELEBRATIONS</p>
       <div class="tline" data-r style="--d:12">
@@ -996,7 +999,7 @@ body.jp #ladi i{animation:twon .3s ease-in-out infinite alternate!important}
     <div class="pa" data-r style="--d:3">ਅਨੰਦ ਕਾਰਜ</div>
     <h2 data-r style="--d:3">THE HOLY UNION</h2>
     <button id="wedNames" data-r style="--d:4" aria-label="Shower petals">Jaswinder<small>&amp;</small>Simran</button>
-    <p class="lin" data-r style="--d:4">son of Sardar Ajaib Singh Chahal<br>&amp; Sardarni Jaspal Kaur<span>grandson of Late Sardar Ranjit Singh Chahal</span></p>
+    <p class="lin" data-r style="--d:4">son of Sardar Ajaib Singh Chahal<br>&amp; Sardarni Jaspal Kaur Chahal<b class="lin-d">daughter of Sardar Guriqbal Singh Pannu<br>&amp; Sardarni Jatinder Kaur Pannu</b></p>
     <div class="shalok" data-r style="--d:5"><span class="sk-orn">❀</span>
       <p class="gb">ਧਨ ਪਿਰੁ ਏਹਿ ਨ ਆਖੀਅਨਿ ਬਹਨਿ ਇਕਠੇ ਹੋਇ ॥<br>ਏਕ ਜੋਤਿ ਦੁਇ ਮੂਰਤੀ ਧਨ ਪਿਰੁ ਕਹੀਐ ਸੋਇ ॥</p>
       <p class="tr">They are not called husband and wife who merely sit together;<br>they alone are husband and wife who have one light in two bodies.</p>
@@ -1263,9 +1266,9 @@ window.Lanterns = function(canvas, opt){
       float h(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,45.164)))*43758.5453); }
       float n3(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
       void main(){ float y=vD.y;
-        vec3 top=vec3(.011,.011,.016), mid=vec3(.026,.023,.034), hor=vec3(.11,.075,.09);
+        vec3 top=vec3(.09,.004,.012), mid=vec3(.36,.012,.024), hor=vec3(.85,.05,.05);
         vec3 c=mix(hor,mid,smoothstep(-.02,.22,y)); c=mix(c,top,smoothstep(.2,.75,y));
-        float neb=n3(vD*6.)*.6+n3(vD*14.)*.4; c+=vec3(.035,.03,.045)*smoothstep(.45,.85,neb)*smoothstep(.0,.5,y)*.8;
+        float neb=n3(vD*6.)*.6+n3(vD*14.)*.4; c+=vec3(.2,.01,.02)*smoothstep(.45,.85,neb)*smoothstep(.0,.5,y)*.8;
         vec3 sp=floor(vD*420.); float s=h(sp); float star=step(.9958,s)*smoothstep(.0,.15,y); float tw=.5+.5*sin(t*(1.2+h(sp+2.)*2.)+s*80.); vec3 sc=mix(vec3(1.,.95,.88),mix(vec3(.86,.84,1.),vec3(1.,.86,.9),h(sp+3.)),.5); c+=sc*star*tw*(.45+h(sp+1.)*1.1);
         vec3 dv=normalize(vD); float md=dot(dv,moon); float a=acos(clamp(md,-1.,1.)); const float R=.031;
         c+=vec3(.7,.62,.5)*exp(-a*a/(R*R*5.))*.26+vec3(.4,.35,.36)*exp(-a*a/(R*R*45.))*.12;
@@ -1287,13 +1290,13 @@ window.Lanterns = function(canvas, opt){
   function mtn(z,amp,base,colr,seed,f){ const s=new T.Shape(); const w=420; s.moveTo(-w/2,-20); s.lineTo(-w/2,base);
     for(let i=0;i<=260;i++){ const x=-w/2+i/260*w; const r=(a)=>1-Math.abs(Math.sin(a)); const y=base+amp*(.74*Math.pow(r(x*f+seed),1.8)+.22*Math.pow(r(x*f*2.1+seed*1.7),2.2)+.04*r(x*f*4.3+seed*3.1)); s.lineTo(x,y); }
     s.lineTo(w/2,-20); const m=new T.Mesh(new T.ShapeGeometry(s), new T.MeshBasicMaterial({color:new T.Color(colr).convertSRGBToLinear(), fog:false})); m.position.z=z; scene.add(m); }
-  mtn(-190,56,2,'#2e2b36',.6,.016); mtn(-160,30,1,'#24222b',2.2,.024);
-  hill(-95,2.6,.4,'#3b322f',1.3); hill(-55,1.5,-.1,'#2a2321',4.1);
+  mtn(-190,56,2,'#6e1420',.6,.016); mtn(-160,30,1,'#4c0c14',2.2,.024);
+  hill(-95,2.6,.4,'#7a161c',1.3); hill(-55,1.5,-.1,'#520c10',4.1);
 
   /* lake with reflections handled in the glow shader */
   const water = new T.Mesh(new T.PlaneGeometry(400,200), new T.ShaderMaterial({uniforms:{t:{value:0}},depthWrite:false,
     vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
-    fragmentShader:`varying vec3 vW; uniform float t; void main(){ float d=clamp(-vW.z/150.,0.,1.); vec3 c=mix(vec3(.02,.015,.013),vec3(.09,.066,.055),pow(d,1.4)); float rip=sin(vW.z*2.2+sin(vW.x*.18)*3.+sin(vW.x*.05)*6.); c*=1.+.12*rip*(1.-d); gl_FragColor=vec4(c,1.); }`}));
+    fragmentShader:`varying vec3 vW; uniform float t; void main(){ float d=clamp(-vW.z/150.,0.,1.); vec3 c=mix(vec3(.1,.008,.01),vec3(.42,.035,.035),pow(d,1.4)); float rip=sin(vW.z*2.2+sin(vW.x*.18)*3.+sin(vW.x*.05)*6.); c*=1.+.12*rip*(1.-d); gl_FragColor=vec4(c,1.); }`}));
   water.rotation.x=-Math.PI/2; water.position.set(0,0,-60); scene.add(water);
 
   /* lantern body: lathe profile, emissive paper shader */
@@ -1496,8 +1499,11 @@ const BP=paper(900,Math.round(H*TPX),'#d4a3a1',1400), bm=mk(BP.c.width,BP.c.heig
     c.font='600 42px Cinzel, serif'; c.letterSpacing='12px'; c.fillText('13 · 02 · 2027',X(0)+6,Y(-H*.418));
     c.font='600 24px Cinzel, serif'; c.letterSpacing='8px'; c.fillText('DHANI KHEOWALI  ·  PUNJAB',X(0)+4,Y(-H*.458)); c.restore(); });
   const ruby=c=>{ c.save(); c.textAlign='center'; c.textBaseline='middle'; c.font=`400 ${NF}px "Great Vibes", "Pinyon Script", cursive`; c.fillText('Jaswinder & Simran',X(0),Y(-H*.30)); c.restore(); };
-  x.save(); x.globalAlpha=.22; x.fillStyle='#4a1e18'; x.translate(0,2.5); ruby(x); x.restore();
-  foil([x,bmx,hx],ruby);
+  { const nm=c=>{ c.textAlign='center'; c.textBaseline='middle'; c.font=`400 ${NF}px "Great Vibes", "Pinyon Script", cursive`; c.lineJoin='round'; };
+    x.save(); nm(x); x.globalAlpha=.25; x.fillStyle='#3a0e14'; x.fillText('Jaswinder & Simran',X(0),Y(-H*.30)+3); x.restore();
+    x.save(); nm(x); x.strokeStyle='#b8893a'; x.lineWidth=4; x.strokeText('Jaswinder & Simran',X(0),Y(-H*.30)); x.fillStyle='#6a1a2c'; x.fillText('Jaswinder & Simran',X(0),Y(-H*.30)); x.restore();
+    bmx.save(); nm(bmx); bmx.strokeStyle='#fff'; bmx.lineWidth=4; bmx.strokeText('Jaswinder & Simran',X(0),Y(-H*.30)); bmx.fillStyle='#000'; bmx.fillText('Jaswinder & Simran',X(0),Y(-H*.30)); bmx.restore();
+    hx.save(); nm(hx); hx.fillStyle=gray(150); hx.fillText('Jaswinder & Simran',X(0),Y(-H*.30)); hx.restore(); }
 }
 const bN=normalFrom(BP.hc,2.2,.8);
 const paperMat=(P,metal,n)=>new T.MeshStandardMaterial({map:tex(P.c),normalMap:tex(n,false),normalScale:new T.Vector2(.9,.9),roughness:.86,metalnessMap:metal?tex(metal,false):null,metalness:metal?1:0,envMapIntensity:.55});
@@ -1541,21 +1547,22 @@ const scP=paper(QPX,QPY,'#f7edd7',2200), qmC=mk(QPX,QPY), qmx=qmC.getContext('2d
       c.restore(); });
     const orn=(y,dir)=>{ c.lineWidth=2; c.beginPath(); c.moveTo(cxp-230,y); c.lineTo(cxp-40,y); c.moveTo(cxp+40,y); c.lineTo(cxp+230,y); c.stroke(); c.save(); c.translate(cxp,y); c.rotate(Math.PI/4); c.fillRect(-9,-9,18,18); c.restore();
       [-1,1].forEach(sd=>{ c.beginPath(); c.arc(cxp+sd*26,y,4,0,6.283); c.fill(); c.beginPath(); c.moveTo(cxp+sd*230,y); c.quadraticCurveTo(cxp+sd*262,y-dir*16,cxp+sd*286,y); c.stroke(); }); };
-    orn(U(.258),1); orn(U(.638),1);
+    orn(U(.258),1); orn(U(.65),1);
     [430,770].forEach(vx=>{ c.lineWidth=1.4; c.beginPath(); c.moveTo(vx,U(.705)); c.lineTo(vx,U(.82)); c.stroke(); }); });
   const ink='#560817', brown='#2c180a';
   const txt=(s,y,font,col,ls,sw)=>{ x.save(); x.fillStyle=col; x.strokeStyle=col; x.lineWidth=sw||2.2; x.lineJoin='round'; x.textAlign='center'; x.textBaseline='middle'; x.font=font; if(ls){ x.letterSpacing=ls; } x.strokeText(s,cxp,U(y)); x.fillText(s,cxp,U(y)); x.restore(); };
   const txtx=(s,cx,y,font,col,ls)=>{ x.save(); x.fillStyle=col; x.strokeStyle=col; x.lineWidth=2; x.lineJoin='round'; x.textAlign='center'; x.textBaseline='middle'; x.font=font; if(ls) x.letterSpacing=ls; x.strokeText(s,cx,U(y)); x.fillText(s,cx,U(y)); x.restore(); };
   foil(F,c=>{ c.textAlign='center'; c.textBaseline='middle'; c.font='600 112px "Noto Serif Gurmukhi", serif'; c.fillText('ੴ',cxp,U(.088)); });
   txt('ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ',.14,'600 38px "Noto Serif Gurmukhi", serif',brown);
-  txt('WITH THE BLESSINGS OF WAHEGURU JI',.185,'600 26px Cinzel, serif',brown,'6px');
-  txt('and the heavenly blessings of Late Sardar Ranjit Singh Chahal',.217,'italic 600 38px "Cormorant Garamond", serif',brown);
-  txt('Sardar Ajaib Singh Chahal & Sardarni Jaspal Kaur',.3,'italic 600 42px "Playfair Display", serif',ink);
+  txt('WITH THE BLESSINGS OF WAHEGURU JI',.198,'600 26px Cinzel, serif',brown,'6px');
+  txt('Sardar Ajaib Singh Chahal & Sardarni Jaspal Kaur Chahal',.3,'italic 600 37px "Playfair Display", serif',ink);
   txt('joyfully invite you and your family',.338,'italic 600 44px "Cormorant Garamond", serif',brown);
   txt('to celebrate the wedding of their son',.368,'italic 600 44px "Cormorant Garamond", serif',brown);
-  txt('Jaswinder Singh',.445,'400 150px "Great Vibes", "Pinyon Script", cursive',ink);
-  foil(F,c=>{ c.textAlign='center'; c.textBaseline='middle'; c.font='italic 600 46px "Playfair Display", serif'; c.fillText('with',cxp,U(.512)); });
-  txt('Simran Kaur',.578,'400 150px "Great Vibes", "Pinyon Script", cursive',ink);
+  txt('Jaswinder Singh',.437,'400 140px "Great Vibes", "Pinyon Script", cursive',ink);
+  foil(F,c=>{ c.textAlign='center'; c.textBaseline='middle'; c.font='italic 600 42px "Playfair Display", serif'; c.fillText('with',cxp,U(.497)); });
+  txt('Simran Kaur',.555,'400 140px "Great Vibes", "Pinyon Script", cursive',ink);
+  txt('daughter of Sardar Guriqbal Singh Pannu',.6,'italic 600 34px "Cormorant Garamond", serif',brown);
+  txt('& Sardarni Jatinder Kaur Pannu',.622,'italic 600 34px "Cormorant Garamond", serif',brown);
   txt('FEBRUARY  2027',.672,'600 28px Cinzel, serif','#8a6a2a','10px');
   [[260,'SUFI NIGHT','Tuesday · 9','Our home'],[600,'JAGGO','Thursday · 11','Our home'],[940,'ANAND KARAJ','Saturday · 13','Queensland']].forEach(([cx,a,b,c2])=>{
     txtx(a,cx,.718,'600 29px Cinzel, serif',ink,'4px'); txtx(b,cx,.75,'italic 600 40px "Cormorant Garamond", serif',brown); txtx(c2,cx,.778,'italic 500 34px "Cormorant Garamond", serif',brown); });
@@ -2218,4 +2225,6 @@ $('#shareBtn')&&$('#shareBtn').addEventListener('click',async()=>{ const b=$('#s
 window.__page={P,enterSite,onScroll};
 })();
 </script>
+</body></html>
+
 </body></html>
