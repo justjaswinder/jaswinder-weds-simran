@@ -1178,10 +1178,10 @@ window.Music=(function(){
   const ALTS={};
   function useAlt(k,url2,lazy){ const a=EL[k]; if(!a) return; const b=mkEl(url2,lazy); b.loop=true; ALTS[k]={els:[a,b],i:0,played:false}; }
   function mkEl(url,lazy){ const el=new Audio(); el.src=url; el.preload=lazy?'none':'auto'; el.setAttribute('playsinline',''); el.playsInline=true; el.crossOrigin=null; el._f=0;
-    el.addEventListener('error',()=>{ if(!el._isBlob) el.failed=true; }); ALL.push(el);
+    el.addEventListener('error',()=>{ if(el._isBlob) return; if(!el._retry){ el._retry=1; setTimeout(()=>{ try{ el.src=url+'?r=1'; el.load(); }catch(e){} },2500); } else el.failed=true; }); ALL.push(el);
     if(lazy) WQ.push({el,url}); else fetch(url).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{ el._blobUrl=URL.createObjectURL(b); swapToBlob(el); }).catch(()=>{}); return el; }
   function useTrack(k,url,lazy){ const el=new Audio(); el.src=url; el.loop=true; el.preload=lazy?'none':'auto'; el.setAttribute('playsinline',''); el.playsInline=true; el.crossOrigin=null; el._f=0;
-    el.addEventListener('error',()=>{ if(!el._isBlob) el.failed=true; }); EL[k]=el; ALL.push(el);
+    el.addEventListener('error',()=>{ if(el._isBlob) return; if(!el._retry){ el._retry=1; setTimeout(()=>{ try{ el.src=url+'?r=1'; el.load(); }catch(e){} },2500); } else el.failed=true; }); EL[k]=el; ALL.push(el);
     // A copy as a local blob lets Web Audio fade it; a track routed into Web Audio straight from another server plays silent.
     if(lazy){ WQ.push({el,url}); return; }
     fetch(url).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{ el._blobUrl=URL.createObjectURL(b); swapToBlob(el); }).catch(()=>{}); }
@@ -1206,7 +1206,7 @@ window.Music=(function(){
       s.buffer=f.buf; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(1,t+(off?.6:xf)); g.gain.setValueAtTime(1,t+d-xf); g.gain.linearRampToValueAtTime(0,t+d);
       s.connect(g); g.connect(buses[k]); s.start(t,off); s.stop(t+d+.05); fileSrcs.push({s,k,end:t+d}); fileNext=t+d-xf; }
     fileSrcs=fileSrcs.filter(o=>o.end>ac.currentTime); }
-  function tick(){ if(!ac||!cur) return; if(EL[cur]&&!EL[cur].failed) return; const fl=FILES[cur]; if(fl&&!fl.failed){ if(fl.buf) pumpFile(cur); return; } const th=THEMES[cur], d16=60/th.bpm/4; busOut=buses[cur];
+  function tick(){ if(!ac||!cur) return; if(EL[cur]) return; const fl=FILES[cur]; if(fl&&!fl.failed){ if(fl.buf) pumpFile(cur); return; } const th=THEMES[cur], d16=60/th.bpm/4; busOut=buses[cur];
     while(nextT<ac.currentTime+.3){ const sw=(cur==='jaggo'&&step%2===1)?d16*.16:0; try{ th.step(barN,step,nextT+sw,d16); }catch(e){ console.warn(e); } nextT+=d16; step++; if(step===16){ step=0; barN++; } } }
   function setTheme(name){ if(!ac||name===cur) return; elSwitch(name); const now=ac.currentTime; const of=FILES[cur]; if(of&&of.buf&&of.startAt!=null){ of.resume=Math.max(0,(now-of.startAt)%of.buf.duration); if(of.resume>of.buf.duration-3) of.resume=0; }
     if(cur&&buses[cur]){ const g=buses[cur].gain; g.cancelScheduledValues(now); g.setValueAtTime(g.value,now); g.linearRampToValueAtTime(0,now+1.6); }
@@ -1216,6 +1216,9 @@ window.Music=(function(){
   function fade(){ const now=ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value,now); master.gain.linearRampToValueAtTime(muted?0:.8,now+1.2); }
   function duck(){ if(!ac||!cur) return; const g=buses[cur].gain, now=ac.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value,now); g.linearRampToValueAtTime(.35,now+.05); g.linearRampToValueAtTime(cur==='jaggo'?1:.95,now+1.6); }
   function setMuted(m){ muted=m; Object.values(EL).forEach(el=>el.muted=m); if(m&&elCur) elCur.pause(); else if(!m&&elCur){ const p=elCur.play(); p&&p.catch(()=>{}); } if(ac) fade(); }
+  document.addEventListener('visibilitychange',()=>{ if(!playing) return;
+    if(document.hidden){ if(elCur) elCur.pause(); if(ac&&ac.state==='running') ac.suspend().catch(()=>{}); }
+    else { if(ac) ac.resume().catch(()=>{}); if(elCur&&!muted){ const p=elCur.play(); p&&p.catch(()=>{}); } } });
   return {_cur:()=>elCur,warm,useAlt,useHit, _el:()=>Object.fromEntries(Object.entries(EL).map(([k,e])=>[k,{paused:e.paused,t:+e.currentTime.toFixed(1),vol:+e.volume.toFixed(2),g:e._g?+e._g.gain.value.toFixed(2):null,failed:!!e.failed}])), useTrack, level:()=>{ if(!AN||!playing||muted||(EL[cur]&&!EL[cur].failed&&!EL[cur]._g)) return 0; AN.getByteFrequencyData(FD); let b=0; for(let i=1;i<7;i++) b+=FD[i]; let m=0; for(let i=14;i<60;i++) m+=FD[i]; return {bass:b/6/255, mid:m/46/255}; }, _files:()=>Object.fromEntries(Object.entries(FILES).map(([k,f])=>[k,{buf:!!f.buf,dur:f.buf&&f.buf.duration,failed:!!f.failed,playing:fileSrcs.length}])), useFile, ctx, fx:()=>{ ctx(); return fxBus; }, start, setTheme:n=>{ if(playing) setTheme(n); else cur=n; }, setMuted, get muted(){ return muted; }, get playing(){ return playing; },
     hit:{ dagga:t=>{ ctx(); dagga(ac.currentTime,.7,fxBus); }, tilli:()=>{ ctx(); tilli(ac.currentTime,.4,fxBus); },
     dhol:(side)=>{ ctx(); if(DS.buf){ duck(); const now=ac.currentTime; DS.live=DS.live.filter(x=>x.end>now); if(DS.live.length>=3){ const o=DS.live.shift(); try{ o.g.gain.setTargetAtTime(0,now,.03); o.s.stop(now+.15); }catch(e){} }
@@ -1426,7 +1429,7 @@ await fontsReady;
 let renderer; try{ renderer=new T.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,powerPreference:'high-performance'}); }catch(e){ return null; }
 const MOB=innerWidth<820, DPR=Math.min(MOB?1.6:1.75,devicePixelRatio||1,Math.sqrt((MOB?1.1e6:2e6)/(innerWidth*innerHeight))); renderer.setPixelRatio(DPR); renderer.setSize(innerWidth,innerHeight,false);
 renderer.outputEncoding=T.sRGBEncoding; renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=.92;
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFShadowMap;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFShadowMap; renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;
 const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const scene=new T.Scene(); scene.background=new T.Color(0x1a0408);
 const cam=new T.PerspectiveCamera(32,innerWidth/innerHeight,.05,50);
@@ -1894,7 +1897,7 @@ function render(){ const now=performance.now(), t=(now-t0)/1000, dt=Math.min(.05
   spMat.uniforms.t.value=t; rays.rotation.z=t*.05; stepIdle(dt,t); if(FPs.length) stepFall(dt,t); if(RSIM.mesh.visible&&ribbonMat.opacity>.01) RSIM.step(dt);
   if(done){ scroll.position.z=scrollEndZ+Math.sin(t*1.1)*.012; scroll.rotation.x=Math.sin(t*.7)*.02; scroll.rotation.y=Math.sin(t*.9)*.025; }
   renderer.render(scene,cam); }
-let lastF=0; function frame(now){ if(!running) return; requestAnimationFrame(frame); if(!opened && now-lastF<31) return; lastF=now; try{ render(); }catch(e){ console.error(e); running=false; } }
+let lastF=0, shN=0; function frame(now){ if(!running) return; requestAnimationFrame(frame); if(!opened && now-lastF<(MOB?40:31)) return; lastF=now; if(opened) renderer.shadowMap.needsUpdate=true; else if(shN<20){ shN++; renderer.shadowMap.needsUpdate=true; } try{ render(); }catch(e){ console.error(e); running=false; } }
 requestAnimationFrame(frame);
 
 
