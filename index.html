@@ -6,7 +6,11 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Jaswinder &amp; Simran · You are Invited">
 <meta property="og:description" content="Sufi Night · Jaggo · Anand Karaj — 9, 11 &amp; 13 February 2027. Tap to open your invitation.">
 <meta property="og:image" content="https://justjaswinder.github.io/jaswinder-weds-simran/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://justjaswinder.github.io/jaswinder-weds-simran/">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2a0a12">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ece3d7">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
+<meta name="build" content="2026-12-22-onesong">
 <script>window.INVITE_CFG={goatcounter:'chahalwedding',base:'https://justjaswinder.github.io/jaswinder-weds-simran/'};</script>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js">
 <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
@@ -813,6 +817,9 @@ body.jp .jaggo{animation:none}
 /* ===== perf: pause every looping animation in pages that are off screen ===== */
 #music .bars i{height:6px;transform-origin:50% 100%}
 .pg:not(.onv) *,.pg:not(.onv) *::before,.pg:not(.onv) *::after,.pg:not(.onv)::before,.pg:not(.onv)::after{animation-play-state:paused!important}
+
+:root{color-scheme:light only}
+html,body{background-color:#ece3d7}
 </style></head>
 <body class="locked" data-tone="light">
 
@@ -1196,10 +1203,12 @@ window.Music=(function(){
   function elSwitch(name){ const A=ALTS[name];
     if(A&&elCur!==EL[name]){ if(A.played){ const o=A.els[A.i^1]; if(!o.failed){ A.i^=1; EL[name]=o; try{ o.currentTime=0; }catch(e){} } } A.played=true; }
     const nx=EL[name]&&!EL[name].failed?EL[name]:null;
-    if(elCur&&elCur!==nx){ const o=elCur; fadeEl(o,-1,2000,()=>{ if(o!==elCur){ o.pause(); swapToBlob(o); } }); }
+    if(elCur&&elCur!==nx){ const o=elCur; o._fading=true; fadeEl(o,-1,2000,()=>{ o._fading=false; if(o!==elCur){ o.pause(); swapToBlob(o); } }); }
     elCur=nx; if(nx){ nx.muted=muted; if(nx._g){ nx._g.gain.cancelScheduledValues(ac.currentTime); nx._g.gain.setValueAtTime(0,ac.currentTime); } else { try{ nx.volume=0; }catch(e){} } nx._lv=0;
       const p=nx.play(); p&&p.catch(()=>{}); if(elCur===nx) fadeEl(nx,1,2000); } }
-  function elUnlock(){ ALL.forEach(el=>{ if(el===elCur||el._u) return; el._u=1; el.muted=true; const p=el.play(); p&&p.then(()=>{ if(el!==elCur){ el.pause(); try{ el.currentTime=0; }catch(e){} swapToBlob(el); } el.muted=muted; }).catch(()=>{ el.muted=muted; }); }); }
+  function elUnlock(){ ALL.forEach(el=>{ if(el===elCur||el._u) return; el._u=1; el.muted=true; try{ el.volume=0; }catch(e){} const p=el.play(); try{ el.pause(); }catch(e){} const done=()=>{ if(el!==elCur){ el.pause(); el.muted=muted; } }; p&&p.then(done,done); }); }
+  // safety net: only the current song may ever be playing
+  setInterval(()=>{ ALL.forEach(el=>{ if(el!==elCur && !el._fading && !el.paused){ try{ el.pause(); }catch(e){} } }); },700);
   function useFile(k,url){ FILES[k]={url}; fetch(url).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(d=>{ FILES[k].data=d; decode(k); }).catch(()=>{ FILES[k].failed=true; }); }
   function pumpFile(k){ const f=FILES[k], xf=1.2; while(fileNext<ac.currentTime+.6){ const s=ac.createBufferSource(), g=ac.createGain(), t=Math.max(fileNext,ac.currentTime+.02), D=f.buf.duration;
       const off=f.resume||0; f.resume=0; const d=D-off; f.startAt=t-off;
@@ -1212,7 +1221,7 @@ window.Music=(function(){
     if(cur&&buses[cur]){ const g=buses[cur].gain; g.cancelScheduledValues(now); g.setValueAtTime(g.value,now); g.linearRampToValueAtTime(0,now+1.6); }
     cur=name; const g=buses[name].gain; g.cancelScheduledValues(now); g.setValueAtTime(0,now); g.linearRampToValueAtTime(name==='jaggo'?1.0:.95,now+1.2);
     step=0; barN=0; nextT=now+.08; fileNext=now+.08; const prev=fileSrcs.filter(o=>o.k!==name); setTimeout(()=>prev.forEach(o=>{ try{ o.s.stop(); }catch(e){} }),1800); fileSrcs=fileSrcs.filter(o=>o.k===name); }
-  function start(theme){ const th=theme||cur||'royal'; if(EL[th]&&!EL[th].failed&&elCur!==EL[th]){ elCur=null; elSwitch(th); } if(!ctx()) return; if(!playing){ playing=true; timer=setInterval(tick,40); } if(cur!==th) setTheme(th); fade(); elUnlock(); }
+  let starting=false; function start(theme){ const th=theme||cur||'royal'; if(EL[th]&&!EL[th].failed&&elCur!==EL[th]){ elSwitch(th); } if(!ctx()) return; if(!playing){ playing=true; timer=setInterval(tick,40); } if(cur!==th) setTheme(th); fade(); elUnlock(); }
   function fade(){ const now=ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value,now); master.gain.linearRampToValueAtTime(muted?0:.8,now+1.2); }
   function duck(){ if(!ac||!cur) return; const g=buses[cur].gain, now=ac.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value,now); g.linearRampToValueAtTime(.35,now+.05); g.linearRampToValueAtTime(cur==='jaggo'?1:.95,now+1.6); }
   function setMuted(m){ muted=m; Object.values(EL).forEach(el=>el.muted=m); if(m&&elCur) elCur.pause(); else if(!m&&elCur){ const p=elCur.play(); p&&p.catch(()=>{}); } if(ac) fade(); }
